@@ -1,0 +1,913 @@
+---
+const proyecto = "Humanamente LÍDER";
+const correo = "TU-CORREO@ejemplo.com"; // ← reemplaza por el correo oficial del proyecto
+const instagram = "https://www.instagram.com/humanamente__lider/";
+const actualizacion = "21 de noviembre de 2026";
+
+const secciones = [
+  { numero: "01", titulo: "Quiénes somos" },
+  { numero: "02", titulo: "Datos que recopilamos" },
+  { numero: "03", titulo: "Para qué usamos tus datos" },
+  { numero: "04", titulo: "Plataformas de terceros" },
+  { numero: "05", titulo: "Transferencia de datos" },
+  { numero: "06", titulo: "Derechos ARCO" },
+  { numero: "07", titulo: "Medidas de seguridad" },
+  { numero: "08", titulo: "Cambios al aviso" },
+  { numero: "09", titulo: "Contacto" },
+];
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aviso de Privacidad — {proyecto}</title>
+    <meta
+      name="description"
+      content={`Aviso de Privacidad de ${proyecto} conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.`}
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,600&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="shell">
+      <div class="progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+      <header class="hero">
+        <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+
+        <div class="hero__inner">
+          <p class="hero__meta">
+            <span class="chip">LFPDPPP</span>
+            Actualizado el {actualizacion}
+          </p>
+
+          <h1 class="hero__title">Aviso de privacidad</h1>
+
+          <p class="hero__quote">
+            “No necesitas demostrar tu valor constantemente para merecer estar aquí.”
+          </p>
+
+          <p class="hero__intro">
+            En <strong>{proyecto}</strong> compartes historias, cartas y logros personales. Por eso
+            queremos explicarte con claridad qué datos recibimos, para qué los usamos y cómo puedes
+            controlarlos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de
+            los Particulares.
+          </p>
+        </div>
+      </header>
+
+      <div class="layout">
+        <div class="toc-wrapper">
+          <aside class="toc">
+            <div class="toc__header">
+              <p class="toc__label">Contenido</p>
+              <button class="toc__toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav">
+                <span>Índice de contenido</span>
+                <span class="toc__toggle-icon" id="tocIcon" aria-hidden="true">▾</span>
+              </button>
+            </div>
+
+            <nav class="toc__nav" id="tocNav" aria-label="Índice del aviso de privacidad">
+              {secciones.map((s) => (
+                <a class="toc__link" href={`#seccion-${s.numero}`}>
+                  <span class="toc__num">{s.numero}</span>
+                  <span class="toc__titulo">{s.titulo}</span>
+                </a>
+              ))}
+            </nav>
+          </aside>
+        </div>
+
+        <main class="content">
+          <section class="summary" aria-label="Resumen del aviso">
+            <div>
+              <span class="summary__label">Documento</span>
+              <strong>Aviso de privacidad</strong>
+            </div>
+            <div>
+              <span class="summary__label">Responsable</span>
+              <strong>{proyecto}</strong>
+            </div>
+            <div>
+              <span class="summary__label">Versión</span>
+              <strong>1.0</strong>
+            </div>
+          </section>
+
+          <section id="seccion-01" class="section">
+            <div class="section__header">
+              <span class="section__num">01</span>
+              <h2 class="section__title">Quiénes somos</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                <strong>{proyecto}</strong> es una plataforma creada para líderes y agentes de cambio
+                de América Latina, basada en una de las siete ideas con las que la Academia
+                Latinoamericana de Liderazgo (LALA) define el liderazgo: un líder se cuida a sí mismo
+                para poder cuidar a los demás.
+              </p>
+              <p>
+                {proyecto} es el responsable del tratamiento de los datos personales que recabe a
+                través de este sitio, sus formularios y sus canales de comunicación, y se compromete a
+                usarlos únicamente para los fines descritos en este aviso.
+              </p>
+              <div class="contact-grid">
+                <div class="contact-card">
+                  <span class="contact-card__label">Correo electrónico</span>
+                  <a href={`mailto:${correo}`} class="contact-card__value">{correo}</a>
+                </div>
+                <div class="contact-card">
+                  <span class="contact-card__label">Instagram</span>
+                  <a href={instagram} class="contact-card__value" target="_blank" rel="noopener noreferrer">@humanamente__lider</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-02" class="section">
+            <div class="section__header">
+              <span class="section__num">02</span>
+              <h2 class="section__title">Datos que recopilamos</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                Los datos provienen de lo que tú decides compartir en nuestros espacios:
+              </p>
+              <ul>
+                <li>Nombre o seudónimo y correo electrónico, cuando los incluyes en un formulario.</li>
+                <li>Las historias de liderazgo, logros y fracasos que nos cuentas.</li>
+                <li>Las cartas de ánimo que escribes en nuestro Padlet.</li>
+                <li>Los “Logros invisibles” que publicas en nuestro tablero de Figma.</li>
+                <li>Tus respuestas en las dinámicas “Humanamente pregunta” y en la encuesta de impacto.</li>
+                <li>País, organización o club al que perteneces, si decides indicarlo.</li>
+              </ul>
+              <div class="callout callout--gold">
+                Tus relatos pueden hablar de bienestar emocional o salud mental, y eso puede considerarse
+                información sensible. Solo la tratamos con tu consentimiento expreso, y puedes compartir
+                tus historias de forma anónima o con seudónimo.
+              </div>
+              <div class="callout callout--pink">
+                Si eres menor de edad, te recomendamos participar con el conocimiento de tu madre, padre
+                o tutor, y evitar compartir datos que te identifiquen.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-03" class="section">
+            <div class="section__header">
+              <span class="section__num">03</span>
+              <h2 class="section__title">Para qué usamos tus datos</h2>
+            </div>
+            <div class="section__body">
+              <div class="finalidades-grid">
+                <div class="finalidad-card finalidad-card--primary">
+                  <h3 class="finalidad-card__title">Finalidades primarias</h3>
+                  <ul>
+                    <li>Recibir y publicar tus historias, cartas y logros en la comunidad.</li>
+                    <li>Responder tus mensajes y solicitudes.</li>
+                    <li>Conectarte con organizaciones aliadas y otros fellows, si lo pides.</li>
+                    <li>Moderar los espacios para mantenerlos seguros y respetuosos.</li>
+                  </ul>
+                </div>
+                <div class="finalidad-card finalidad-card--secondary">
+                  <h3 class="finalidad-card__title">Finalidades secundarias</h3>
+                  <ul>
+                    <li>Medir el impacto de los recursos y mejorar la iniciativa.</li>
+                    <li>Compartir fragmentos de historias, de forma anónima, en nuestras redes.</li>
+                    <li>Enviarte novedades de {proyecto} y de nuestros aliados.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="callout callout--soft">
+                Puedes pedirnos en cualquier momento que no usemos tus datos para finalidades
+                secundarias, sin que eso afecte tu participación en la comunidad.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-04" class="section">
+            <div class="section__header">
+              <span class="section__num">04</span>
+              <h2 class="section__title">Plataformas de terceros</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                Para operar, {proyecto} usa servicios externos que tienen sus propias políticas de
+                privacidad:
+              </p>
+              <ul>
+                <li><strong>Google Forms</strong>, para historias, preguntas y encuestas.</li>
+                <li><strong>Padlet</strong>, para las cartas de ánimo.</li>
+                <li><strong>Figma</strong>, para el tablero de logros invisibles.</li>
+                <li><strong>YouTube, Spotify e Instagram</strong>, para contenido incrustado y redes sociales.</li>
+              </ul>
+              <p>
+                Estos servicios pueden usar <em>cookies</em> y recopilar datos técnicos como tu
+                dirección IP, tipo de navegador y páginas visitadas.
+              </p>
+              <div class="callout callout--note">
+                Lo que publicas en Padlet o Figma puede ser visible para otras personas de la
+                comunidad. Antes de publicar, revisa que no incluyas datos que no quieras hacer públicos.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-05" class="section">
+            <div class="section__header">
+              <span class="section__num">05</span>
+              <h2 class="section__title">Transferencia de datos</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                <strong>{proyecto}</strong> no vende ni alquila tus datos personales. Solo los
+                compartimos sin tu consentimiento en estos casos:
+              </p>
+              <ul>
+                <li>Cuando lo requieran autoridades competentes conforme a la ley.</li>
+                <li>Cuando sea necesario para cumplir obligaciones legales o regulatorias.</li>
+                <li>Con los proveedores de plataformas descritos en la sección 04, para operar el servicio.</li>
+              </ul>
+              <div class="callout callout--pink">
+                Si quisiéramos compartir tus datos con una organización aliada u otro tercero para algo
+                distinto, te lo diremos antes y te pediremos tu autorización.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-06" class="section">
+            <div class="section__header">
+              <span class="section__num">06</span>
+              <h2 class="section__title">Derechos ARCO</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                Conforme a la LFPDPPP, puedes ejercer en cualquier momento estos derechos sobre tus
+                datos:
+              </p>
+              <div class="arco-grid">
+                <div class="arco-card">
+                  <div class="arco-card__letter">A</div>
+                  <div class="arco-card__name">Acceso</div>
+                  <p class="arco-card__desc">Conocer qué datos tenemos y para qué los usamos.</p>
+                </div>
+                <div class="arco-card">
+                  <div class="arco-card__letter">R</div>
+                  <div class="arco-card__name">Rectificación</div>
+                  <p class="arco-card__desc">Corregir datos incorrectos o incompletos.</p>
+                </div>
+                <div class="arco-card">
+                  <div class="arco-card__letter">C</div>
+                  <div class="arco-card__name">Cancelación</div>
+                  <p class="arco-card__desc">Pedir que eliminemos tus datos, incluidas tus historias o cartas.</p>
+                </div>
+                <div class="arco-card">
+                  <div class="arco-card__letter">O</div>
+                  <div class="arco-card__name">Oposición</div>
+                  <p class="arco-card__desc">Oponerte al uso de tus datos para fines específicos.</p>
+                </div>
+              </div>
+              <p>Escribe a <strong>{correo}</strong> e incluye:</p>
+              <ul>
+                <li>Tu nombre completo o el seudónimo con el que participaste.</li>
+                <li>Una descripción clara de lo que solicitas y dónde publicaste (formulario, Padlet o Figma).</li>
+                <li>Un documento que acredite tu identidad.</li>
+              </ul>
+              <div class="callout callout--soft">
+                Responderemos en un plazo no mayor a <strong>20 días hábiles</strong> desde que
+                recibamos tu solicitud, conforme a la LFPDPPP.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-07" class="section">
+            <div class="section__header">
+              <span class="section__num">07</span>
+              <h2 class="section__title">Medidas de seguridad</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                <strong>{proyecto}</strong> aplica medidas administrativas, técnicas y físicas para
+                proteger tus datos contra daño, pérdida, alteración o acceso no autorizado.
+              </p>
+              <div class="callout callout--note">
+                Ningún sistema es completamente infalible. Si ocurre una vulneración que afecte de forma
+                significativa tus derechos, te lo notificaremos.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-08" class="section">
+            <div class="section__header">
+              <span class="section__num">08</span>
+              <h2 class="section__title">Cambios al aviso</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                Podemos modificar este aviso por cambios en la ley o en nuestras prácticas. Publicaremos
+                la versión vigente en este sitio con su fecha de actualización.
+              </p>
+              <div class="callout callout--gold">
+                Te recomendamos revisarlo de vez en cuando para saber cómo cuidamos tus datos.
+              </div>
+            </div>
+          </section>
+
+          <section id="seccion-09" class="section">
+            <div class="section__header">
+              <span class="section__num">09</span>
+              <h2 class="section__title">Contacto</h2>
+            </div>
+            <div class="section__body">
+              <p>
+                Si tienes dudas, aclaraciones o quieres ejercer tus derechos, escríbenos:
+              </p>
+              <div class="contact-grid">
+                <div class="contact-card">
+                  <span class="contact-card__label">Correo electrónico</span>
+                  <a href={`mailto:${correo}`} class="contact-card__value">{correo}</a>
+                </div>
+                <div class="contact-card">
+                  <span class="contact-card__label">Instagram</span>
+                  <a href={instagram} class="contact-card__value" target="_blank" rel="noopener noreferrer">@humanamente__lider</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script is:inline>
+      const toggle = document.getElementById('tocToggle');
+      const nav = document.getElementById('tocNav');
+      const icon = document.getElementById('tocIcon');
+      const links = Array.from(document.querySelectorAll('.toc__link'));
+      const sections = document.querySelectorAll('.section');
+      const progress = document.getElementById('readingProgress');
+
+      const closeMobileToc = () => {
+        if (!nav || !icon || !toggle) return;
+        nav.classList.remove('open');
+        icon.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+
+      const setActiveLink = (id) => {
+        links.forEach((link) => link.classList.remove('active'));
+        const active = document.querySelector(`.toc__link[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      };
+
+      if (toggle && nav && icon) {
+        toggle.addEventListener('click', () => {
+          const isOpen = nav.classList.toggle('open');
+          icon.classList.toggle('open', isOpen);
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+
+          if (window.innerWidth < 960) {
+            event.preventDefault();
+            closeMobileToc();
+            window.setTimeout(() => {
+              const top = target.getBoundingClientRect().top + window.scrollY - 24;
+              window.scrollTo({ top, behavior: 'smooth' });
+              history.replaceState(null, '', href);
+              setActiveLink(target.id);
+            }, 220);
+            return;
+          }
+          setActiveLink(target.id);
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActiveLink(entry.target.id);
+          });
+        },
+        { rootMargin: '-18% 0px -58% 0px', threshold: 0.12 }
+      );
+      sections.forEach((section) => observer.observe(section));
+
+      const updateProgress = () => {
+        if (!progress) return;
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = height > 0 ? Math.min(window.scrollY / height, 1) : 0;
+        progress.style.width = `${ratio * 100}%`;
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --navy: #3f4e8c;
+    --blue: #6a8cc2;
+    --sky: #8db3e6;
+    --purple: #644695;
+    --pink: #ae4566;
+    --pink-soft: #f2a3bc;
+    --cream: #e8eef8;
+    --white: #ffffff;
+    --text-muted: #cfd8ee;
+    --noche: #2b3563;
+    --gold: #e2b95b;
+    --gold-soft: #f3dc9f;
+
+    --bg: #1f2650;
+    --panel: rgba(43, 53, 99, 0.72);
+    --line: rgba(232, 238, 248, 0.12);
+    --shadow: 0 20px 50px rgba(10, 14, 40, 0.35);
+
+    --ff-display: 'Fraunces', Georgia, serif;
+    --ff-body: 'Outfit', system-ui, sans-serif;
+    --r-lg: 22px;
+    --r-md: 14px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text-muted);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .shell {
+    min-height: 100vh;
+    position: relative;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(100, 70, 149, 0.4), transparent 38%),
+      radial-gradient(circle at 100% 100%, rgba(106, 140, 194, 0.2), transparent 30%),
+      linear-gradient(180deg, var(--noche) 0%, var(--bg) 60%);
+  }
+
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 50;
+    background: rgba(31, 38, 80, 0.7);
+  }
+
+  .progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--gold));
+    transition: width 0.08s linear;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(4rem, 7vw, 6rem) 1.5rem 3.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero__glow {
+    position: absolute;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero__glow--one { top: -12rem; left: -8rem; background: rgba(174, 69, 102, 0.28); }
+  .hero__glow--two { right: -10rem; bottom: -14rem; background: rgba(141, 179, 230, 0.22); }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1160px);
+    margin: 0 auto;
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+    color: var(--sky);
+    font-size: 0.85rem;
+  }
+
+  .chip {
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--noche);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .hero__title {
+    max-width: 14ch;
+    color: var(--white);
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .hero__quote {
+    max-width: 30ch;
+    margin-top: 1.6rem;
+    color: var(--gold);
+    font-family: var(--ff-display);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .hero__intro {
+    max-width: 62ch;
+    margin-top: 1.6rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--pink);
+    color: var(--cream);
+    line-height: 1.85;
+  }
+  .hero__intro strong { color: var(--white); font-weight: 600; }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 2rem;
+    width: min(100%, 1160px);
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  .toc-wrapper {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+
+  .toc {
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+  }
+
+  .toc__header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(226, 185, 91, 0.12), transparent);
+  }
+
+  .toc__label {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .toc__toggle {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(232, 238, 248, 0.07);
+    color: var(--white);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .toc__toggle-icon {
+    color: var(--gold);
+    transition: transform 0.3s ease;
+  }
+  .toc__toggle-icon.open { transform: rotate(180deg); }
+
+  .toc__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.7rem;
+  }
+
+  .toc__link {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.65rem 0.8rem;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .toc__link:hover,
+  .toc__link.active {
+    background: rgba(106, 140, 194, 0.16);
+    border-left-color: var(--gold);
+  }
+
+  .toc__num {
+    min-width: 1.6rem;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toc__titulo {
+    color: var(--cream);
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  /* Content */
+  .content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .summary > div { display: flex; flex-direction: column; gap: 0.15rem; }
+  .summary__label { color: var(--sky); font-size: 0.8rem; }
+  .summary strong { color: var(--white); font-size: 0.95rem; font-weight: 600; }
+
+  .section {
+    scroll-margin-top: 5rem;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+  }
+
+  .section::before {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--pink) 45%, transparent);
+  }
+
+  .section__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(232, 238, 248, 0.04);
+  }
+
+  .section__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 999px;
+    background: rgba(226, 185, 91, 0.16);
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .section__title {
+    color: var(--white);
+    font-family: var(--ff-display);
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+
+  .section__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.35rem 1.2rem 1.5rem;
+  }
+
+  .section__body p {
+    max-width: 68ch;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+  .section__body strong { color: var(--white); font-weight: 600; }
+
+  .section__body ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+    list-style: none;
+  }
+
+  .section__body li {
+    position: relative;
+    padding-left: 0.85rem;
+    line-height: 1.75;
+  }
+
+  .section__body li::before {
+    content: '';
+    position: absolute;
+    top: 0.8rem;
+    left: 0;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .callout {
+    padding: 1rem 1.1rem;
+    border-radius: var(--r-md);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .callout--gold { color: var(--gold-soft); background: rgba(226, 185, 91, 0.12); border: 1px solid rgba(226, 185, 91, 0.35); }
+  .callout--pink { color: var(--pink-soft); background: rgba(174, 69, 102, 0.2); border: 1px solid rgba(242, 163, 188, 0.3); }
+  .callout--soft { color: var(--cream); background: rgba(100, 70, 149, 0.3); border: 1px solid rgba(141, 179, 230, 0.28); }
+  .callout--note { color: var(--text-muted); background: rgba(232, 238, 248, 0.06); border: 1px solid var(--line); }
+
+  /* Finalidades */
+  .finalidades-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .finalidad-card {
+    padding: 1.1rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+  }
+  .finalidad-card--primary { background: rgba(226, 185, 91, 0.08); border-color: rgba(226, 185, 91, 0.3); }
+  .finalidad-card--secondary { background: rgba(106, 140, 194, 0.12); border-color: rgba(141, 179, 230, 0.28); }
+
+  .finalidad-card__title {
+    margin-bottom: 0.8rem;
+    color: var(--white);
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+  }
+
+  /* ARCO */
+  .arco-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  .arco-card {
+    padding: 1.15rem 0.9rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(232, 238, 248, 0.05);
+    text-align: center;
+  }
+
+  .arco-card__letter {
+    margin-bottom: 0.3rem;
+    color: var(--gold);
+    font-family: var(--ff-display);
+    font-size: 2.4rem;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .arco-card__name {
+    margin-bottom: 0.35rem;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .arco-card .arco-card__desc {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  /* Contacto */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(232, 238, 248, 0.05);
+  }
+
+  .contact-card__label { color: var(--sky); font-size: 0.82rem; }
+
+  .contact-card__value {
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-word;
+  }
+  a.contact-card__value:hover {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1.5rem 4rem; }
+    .toc-wrapper { position: static; }
+    .toc__label { display: none; }
+    .toc__toggle { display: flex; }
+    .toc__nav {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 0.7rem;
+      transition: max-height 0.35s ease, padding 0.2s ease;
+    }
+    .toc__nav.open { max-height: 760px; padding: 0.85rem 0.7rem; }
+    .finalidades-grid, .contact-grid { grid-template-columns: 1fr; }
+    .arco-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 3.4rem 1rem 2.5rem; }
+    .layout { padding: 1.2rem 1rem 3rem; }
+    .summary { grid-template-columns: 1fr; }
+    .section__header { padding: 0.95rem 1rem; }
+    .section__title { font-size: 1.15rem; }
+    .section__body { padding: 1.15rem 1rem 1.25rem; }
+  }
+
+  @media (max-width: 380px) {
+    .arco-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>

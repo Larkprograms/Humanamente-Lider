@@ -1,0 +1,1052 @@
+---
+import Aliados from '../components/aliados.astro';
+import Impacto from '../components/Impacto.astro';
+---
+
+<!-- HERO -->
+<section class="hero" id="about-hero">
+  <div class="hero__parallax" id="hero-parallax"
+       style="background-image:url('/Imagenes/sky.jpeg')"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__meta reveal">
+      <span class="hero__line"></span>
+      <span class="hero__meta-text">Inspira · Conecta · Transforma</span>
+      <span class="hero__line"></span>
+    </div>
+    <h1 class="hero__title reveal reveal--delay1">
+      Acerca de<br/>
+      <em>nosotros</em>
+    </h1>
+    <p class="hero__sub reveal reveal--delay2">
+      Líderes y agentes de cambio · América Latina
+    </p>
+  </div>
+
+  <div class="hero__corner-badge reveal reveal--delay3">
+    <svg class="hero__corner-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+    </svg>
+    <span class="hero__corner-text">Scroll<br/>↓</span>
+  </div>
+
+  <div class="hero__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F6F8FD"/>
+    </svg>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section class="qs">
+  <div class="qs__inner">
+
+    <div class="qs__visual reveal-left">
+      <div class="qs__img-outer">
+        <div class="qs__img-track"></div>
+        <div class="qs__img-wrap">
+          <img
+            src="/Imagenes/About-us.jpg"
+            alt="Quiénes somos" class="qs__img"
+          />
+          <div class="qs__img-shine"></div>
+        </div>
+        <div class="qs__float-card">
+          <span class="qs__float-num">6</span>
+          <span class="qs__float-label">Formas de<br/>participar</span>
+        </div>
+      </div>
+      <div class="qs__dots" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <pattern id="dot-pat" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.5" fill="currentColor"/>
+          </pattern>
+          <rect width="120" height="120" fill="url(#dot-pat)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="qs__text reveal-right">
+      <span class="chip">Quiénes somos</span>
+      <h2 class="qs__title">
+        Liderazgo con<br/>
+        <span class="accent-text">sentido humano</span>
+      </h2>
+      <div class="slash-bar"></div>
+      <p class="qs__body">
+        Somos un espacio creado para todos los líderes y agentes de cambio de
+        América Latina, basado en una de las siete ideas con las que LALA
+        (Academia Latinoamericana de Liderazgo) define el liderazgo: un líder se
+        cuida a sí mismo para poder cuidar a los demás. Nuestro objetivo es
+        ayudarte a reconocer tu valor, compartir desafíos reales y fortalecer tu
+        confianza mediante una comunidad de apoyo mutuo.
+      </p>
+
+      <div class="qs__stats">
+        <div class="qs__stat">
+          <span class="qs__stat-num" data-target="6">0</span>
+          <span class="qs__stat-label">Formas de participar</span>
+        </div>
+        <div class="qs__stat-div"></div>
+        <div class="qs__stat">
+          <span class="qs__stat-num" data-target="3">0</span>
+          <span class="qs__stat-label">Pilares: inspira, conecta, transforma</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<Impacto/>
+<Aliados/>
+
+<!-- MISIÓN · VISIÓN · VALORES -->
+<section class="mvv">
+  <div class="mvv__bg-hex" aria-hidden="true"></div>
+
+  <div class="mvv__header reveal">
+    <span class="chip">Nuestra filosofía</span>
+    <h2 class="mvv__title">Lo que nos mueve<br/><span class="accent-text">cada día</span></h2>
+  </div>
+
+  <div class="mvv__grid">
+
+    <div class="mvv__card reveal reveal--delay1">
+      <div class="mvv__card-glow"></div>
+      <div class="mvv__icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24" cy="24" r="12" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24" cy="24" r="4"  fill="currentColor"/>
+          <line x1="24" y1="2"  x2="24" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="36" x2="24" y2="46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="2"  y1="24" x2="12" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="36" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="mvv__card-num">01</div>
+      <h3>Misión</h3>
+      <p>Ayudar a los líderes a reconocer su valor, compartir desafíos reales y fortalecer su confianza mediante una comunidad de apoyo y soporte mutuo.</p>
+      <div class="mvv__card-footer">
+        <span class="mvv__card-tag">Quiénes somos</span>
+      </div>
+    </div>
+
+    <div class="mvv__card mvv__card--featured reveal reveal--delay2">
+      <div class="mvv__card-glow mvv__card-glow--accent"></div>
+      <div class="mvv__icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M4 24C4 24 12 10 24 10C36 10 44 24 44 24C44 24 36 38 24 38C12 38 4 24 4 24Z"
+                stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="2"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="mvv__card-num">02</div>
+      <h3>Visión</h3>
+      <p>Una comunidad latinoamericana donde ganarle al síndrome del impostor sea cosa de todos y nadie tenga que demostrar su valor constantemente para merecer estar aquí.</p>
+      <div class="mvv__card-footer">
+        <span class="mvv__card-tag mvv__card-tag--accent">Hacia el futuro</span>
+      </div>
+    </div>
+
+    <div class="mvv__card reveal reveal--delay3">
+      <div class="mvv__card-glow"></div>
+      <div class="mvv__icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 5L28.8 17.6H42.4L31.8 25.4L35.6 38L24 30.2L12.4 38L16.2 25.4L5.6 17.6H19.2L24 5Z"
+                stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="mvv__card-num">03</div>
+      <h3>Valores</h3>
+      <ul class="mvv__values">
+        <li><span class="mvv__val-arrow">→</span>Autocuidado</li>
+        <li><span class="mvv__val-arrow">→</span>Comunidad</li>
+        <li><span class="mvv__val-arrow">→</span>Apoyo mutuo</li>
+        <li><span class="mvv__val-arrow">→</span>Autenticidad</li>
+        <li><span class="mvv__val-arrow">→</span>Conexión</li>
+      </ul>
+      <div class="mvv__card-footer">
+        <span class="mvv__card-tag">Nuestro ADN</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta__decor" aria-hidden="true">
+    <span class="cta__orb cta__orb--1"></span>
+    <span class="cta__orb cta__orb--2"></span>
+    <span class="cta__orb cta__orb--3"></span>
+    <span class="cta__orb cta__orb--4"></span>
+    <span class="cta__spark cta__spark--1">✦</span>
+    <span class="cta__spark cta__spark--2">✦</span>
+    <span class="cta__spark cta__spark--3">✦</span>
+    <span class="cta__spark cta__spark--4">✦</span>
+    <span class="cta__spark cta__spark--5">✦</span>
+  </div>
+
+  <div class="cta__inner_reveal">
+    <p class="cta__title">¿Listo para formar parte de la comunidad?</p>
+    <h2 class="cta__heading">Conversemos sobre <br>tu camino como <em>líder</em></h2>
+    <p class="medio">No necesitas demostrar tu valor constantemente <br>para merecer estar aquí.</p>
+
+    <div class="cta__buttons">
+      <a class="cta__btn cta__btn--primario" href="/Contacto">¡Súmate! <span aria-hidden="true">→</span></a>
+      <a class="cta__btn cta__btn--suave" href="/Herramientas">Explorar herramientas</a>
+    </div>
+
+    <ul class="cta__chips">
+      <li>📖 Comparte tu historia</li>
+      <li>💌 Envía una carta de ánimo</li>
+      <li>🧭 Descubre recursos</li>
+    </ul>
+  </div>
+</section>
+
+
+
+<!-- ══ STYLES ════════════════════════════════════════════════════════════ -->
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300;1,700&family=Bebas+Neue&display=swap');
+
+  :root {
+    /* Paleta del logo */
+    --navy:    #3F4E8C;
+    --blue:    #6A8CC2;
+    --sky:     #8DB3E6;
+    --purple:  #9378BD;
+    --purple-dk: #7C62AE;   /* morado más oscuro para texto pequeño */
+    --pink:    #F2A3BC;
+    --cream:   #E8EEF8;
+    --white:   #ffffff;
+    --noche:   #1B2347;     /* navy muy oscuro */
+
+    /* Superficies y textos */
+    --bg-section: #F6F8FD;
+    --ink:        #2B3563;
+    --muted:      #55608a;
+    --border:         rgba(106,140,194,0.28);
+    --border-hover:   rgba(147,120,189,0.6);
+    --border-subtle:  rgba(63,78,140,0.12);
+    --ease: cubic-bezier(.22,.8,.36,1);
+  }
+
+  /* ── utilidades ── */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1.1rem;
+    background: rgba(147,120,189,0.12);
+    color: var(--purple-dk);
+    border: 1px solid rgba(147,120,189,0.3);
+  }
+  .accent-text { color: var(--purple); }
+
+  .slash-bar {
+    width: 48px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    margin-bottom: 1.4rem;
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    border-radius: 2px;
+  }
+
+  /* ── scroll reveal ── */
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  }
+  .reveal-left  { transform: translateX(-50px); }
+  .reveal-right { transform: translateX(50px); }
+  .reveal--delay1 { transition-delay: 0.12s; }
+  .reveal--delay2 { transition-delay: 0.22s; }
+  .reveal--delay3 { transition-delay: 0.34s; }
+  .is-visible { opacity: 1 !important; transform: none !important; }
+
+  /* ══ HERO ═════════════════════════════════════════════════════════════ */
+  .hero {
+    position: relative;
+    height: 56vh;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero__parallax {
+    position: absolute;
+    inset: -15% 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    will-change: transform;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+      rgba(27,35,71,0.88) 0%,
+      rgba(63,78,140,0.62) 55%,
+      rgba(147,120,189,0.3) 100%);
+    z-index: 1;
+  }
+  .hero__grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 3;
+    padding: 0 clamp(2rem, 8vw, 9rem);
+  }
+  .hero__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(232,238,248,0.75);
+    margin-bottom: 0.25rem;
+  }
+  .hero__line { flex: 0 0 32px; height: 1px; background: rgba(242,163,188,0.6); }
+
+  .hero__title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin: 1.5rem 0 1rem;
+  }
+  .hero__title em { font-style: normal; color: var(--pink); position: relative; }
+  .hero__title em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 4px;
+    background: var(--purple);
+    clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+    opacity: 0.6;
+  }
+  .hero__sub {
+    padding-top: 10px;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(232,238,248,0.7);
+  }
+
+  .hero__corner-badge {
+    position: absolute;
+    bottom: 3.5rem;
+    right: clamp(2rem, 6vw, 5rem);
+    z-index: 3;
+    width: 80px; height: 80px;
+    display: grid;
+    place-items: center;
+  }
+  .hero__corner-ring {
+    position: absolute;
+    inset: 0;
+    color: rgba(242,163,188,0.7);
+    animation: spinSlow 12s linear infinite;
+  }
+  .hero__corner-text {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: rgba(232,238,248,0.8);
+    text-align: center;
+    letter-spacing: 1px;
+    line-height: 1.5;
+  }
+  .hero__wave { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 4; line-height: 0; }
+  .hero__wave svg { width: 100%; height: 50px; }
+
+  /* ══ QUIÉNES SOMOS ════════════════════════════════════════════════════ */
+  .qs {
+    background: var(--bg-section);
+    padding: clamp(5rem, 10vw, 9rem) clamp(2rem, 8vw, 9rem);
+  }
+  .qs__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .qs__visual { position: relative; }
+  .qs__img-outer { position: relative; padding-left: 2rem; }
+  .qs__img-track {
+    position: absolute;
+    left: 0; top: 10%; bottom: 10%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--purple), transparent);
+    opacity: 0.55;
+  }
+  .qs__img-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 40px rgba(63,78,140,0.15);
+  }
+  .qs__img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s var(--ease);
+  }
+  .qs__img-wrap:hover .qs__img { transform: scale(1.04); }
+  .qs__img-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  .qs__img-wrap:hover .qs__img-shine { transform: translateX(100%); }
+
+  .qs__float-card {
+    position: absolute;
+    bottom: -1.8rem;
+    right: -1.8rem;
+    background: linear-gradient(135deg, var(--navy), var(--purple));
+    color: var(--white);
+    border-radius: 14px;
+    padding: 1.2rem 1.6rem;
+    box-shadow: 0 12px 32px rgba(63,78,140,0.35);
+    text-align: center;
+    z-index: 2;
+  }
+  .qs__float-num {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--white);
+  }
+  .qs__float-num sup { font-size: 1rem; vertical-align: super; }
+  .qs__float-label {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    line-height: 1.3;
+    color: var(--white);
+  }
+  .qs__dots {
+    position: absolute;
+    bottom: -2rem; left: -1.5rem;
+    width: 120px; height: 120px;
+    color: rgba(147,120,189,0.3);
+    z-index: 0;
+  }
+
+  .qs__title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.8rem;
+  }
+  .qs__body {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+  .qs__stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .qs__stat { text-align: left; }
+  .qs__stat-num {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .qs__stat-suffix {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    color: var(--purple);
+    vertical-align: super;
+    margin-left: 1px;
+  }
+  .qs__stat-label {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    display: block;
+  }
+  .qs__stat-div { width: 1px; height: 48px; background: var(--border-subtle); flex-shrink: 0; }
+
+
+  /* ══ MVV — cielo azul pastel, nubes suaves y colinas de pasto ═════════ */
+  .mvv {
+    background: linear-gradient(180deg, #8FB3E3 0%, #B5D0F0 55%, #D4E5F7 100%);
+    padding: clamp(5rem, 10vw, 9rem) clamp(2rem, 8vw, 9rem);
+    position: relative;
+    overflow: hidden;
+  }
+  /* sube la especificidad para que el padding inferior no lo pisen los @media */
+  section.mvv {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(5rem, 9vw, 7rem);
+}
+
+  .mvv__bg-hex { display: none; }
+
+  /* nubes suaves */
+  .mvv::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 14% 7% at 12% 18%, rgba(255,255,255,0.55), transparent 70%),
+      radial-gradient(ellipse 18% 8% at 78% 12%, rgba(255,255,255,0.5),  transparent 70%),
+      radial-gradient(ellipse 12% 6% at 90% 55%, rgba(255,255,255,0.4),  transparent 70%),
+      radial-gradient(ellipse 15% 7% at 6%  62%, rgba(255,255,255,0.4),  transparent 70%);
+    pointer-events: none;
+  }
+  /* colinas de pasto (dos capas) */
+  .mvv::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: clamp(110px, 14vw, 200px);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0,110 C240,40 480,150 760,90 C1020,40 1240,120 1440,70 L1440,200 L0,200 Z' fill='%23B9DBC0'/%3E%3Cpath d='M0,150 C300,100 560,190 860,140 C1100,100 1300,170 1440,130 L1440,200 L0,200 Z' fill='%2397C9A3'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  /* utilidades sobre fondo azul */
+  .mvv .chip {
+    background: rgba(255,255,255,0.7);
+    color: #3F4E8C;
+    border-color: rgba(63,78,140,0.25);
+  }
+  .mvv .accent-text { color: #4B3A8C; }
+
+  .mvv__header { text-align: center; margin-bottom: 4rem; position: relative; z-index: 1; }
+  .mvv__title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 800;
+    color: #1F2A55;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-top: 1rem;
+  }
+  .mvv__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* tarjetas de vidrio esmerilado (no blanco puro) */
+  .mvv__card {
+    background: rgba(255,255,255,0.62);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 30px rgba(63,78,140,0.18);
+    transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .mvv__card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.8);
+    border-color: rgba(147,120,189,0.6);
+    box-shadow: 0 24px 50px rgba(63,78,140,0.26);
+  }
+  .mvv__card-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(141,179,230,0.3) 0%, transparent 70%);
+    top: -60px; right: -60px;
+    pointer-events: none;
+  }
+  .mvv__card-glow--accent {
+    background: radial-gradient(circle, rgba(242,163,188,0.45) 0%, transparent 70%);
+  }
+  .mvv__card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .mvv__card:hover::before { transform: scaleX(1); }
+  .mvv__card--featured {
+    background: linear-gradient(145deg, rgba(242,163,188,0.3) 0%, rgba(255,255,255,0.62) 70%);
+    border-color: rgba(147,120,189,0.45);
+  }
+  .mvv__card--featured::before { transform: scaleX(1); }
+
+  .mvv__icon {
+    width: 44px; height: 44px;
+    color: var(--purple-dk);
+    margin-bottom: 1.6rem;
+    transition: transform 0.3s var(--ease);
+  }
+  .mvv__card:hover .mvv__icon { transform: scale(1.1) rotate(-5deg); }
+  .mvv__card-num {
+    position: absolute;
+    top: 1.5rem; right: 1.8rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(63,78,140,0.08);
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.3s;
+  }
+  .mvv__card:hover .mvv__card-num { color: rgba(147,120,189,0.22); }
+  .mvv__card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #2B3563;
+    margin-bottom: 0.6rem;
+  }
+  .mvv__card p {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: #3E4C7E;
+    line-height: 1.8;
+    flex: 1;
+  }
+  .mvv__values { list-style: none; padding: 0; display: flex; flex-direction: column; flex: 1; }
+  .mvv__values li {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.95rem;
+    color: #3E4C7E;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(63,78,140,0.14);
+    transition: color 0.2s, padding-left 0.2s;
+    cursor: default;
+  }
+  .mvv__values li:last-child { border-bottom: none; }
+  .mvv__values li:hover { color: #1F2A55; padding-left: 4px; }
+  .mvv__val-arrow {
+    color: var(--purple-dk);
+    font-size: 0.75rem;
+    font-style: normal;
+    transition: transform 0.2s;
+  }
+  .mvv__values li:hover .mvv__val-arrow { transform: translateX(4px); }
+  .mvv__card-footer { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid rgba(63,78,140,0.14); }
+  .mvv__card-tag {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(43,53,99,0.6);
+  }
+  .mvv__card-tag--accent { color: var(--purple-dk); }
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   OPCIONAL — usar una FOTO de cielo y pasto en lugar del degradado.
+   Pon la foto en public/Imagenes/cielo-pasto.jpg (de preferencia menos
+   de 200 KB) y agrega esto DESPUÉS del bloque de arriba.
+   ═══════════════════════════════════════════════════════════════════
+
+  .mvv {
+    background:
+      linear-gradient(180deg, rgba(143,179,227,0.45) 0%, rgba(212,229,247,0.25) 100%),
+      url('/Imagenes/cielo-pasto.jpg') center / cover no-repeat;
+  }
+  .mvv::before, .mvv::after { display: none; }   /* quita nubes y colinas dibujadas */
+/*
+   El degradado encima mantiene los textos legibles; si la foto es muy
+   clara o muy oscura, sube o baja los 0.45 y 0.25.
+*/
+
+/* ══ CTA — espacio seguro y de descubrimiento (azules) ═══════════════ */
+  .cta {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 5vw, 3rem);
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,255,255,0.75), transparent 70%),
+      linear-gradient(180deg, #E8EEF8 0%, #CFE2F8 45%, #A9C9F0 100%);
+  }
+
+  /* decoración: burbujas y destellos */
+  .cta .cta__decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .cta .cta__orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(141,179,230,0.35) 60%, transparent 72%);
+    animation: flotar 9s ease-in-out infinite;
+  }
+  .cta .cta__orb--1 { width: 180px; height: 180px; left: 6%;  top: 12%; }
+  .cta .cta__orb--2 { width: 110px; height: 110px; right: 9%; top: 18%; animation-delay: -3s; }
+  .cta .cta__orb--3 { width: 240px; height: 240px; right: -60px; bottom: -70px; animation-delay: -5s; }
+  .cta .cta__orb--4 { width: 90px;  height: 90px;  left: 14%; bottom: 14%; animation-delay: -7s; }
+
+  .cta .cta__spark {
+    position: absolute;
+    color: #fff;
+    text-shadow: 0 0 12px rgba(106,140,194,0.9);
+    animation: brillar 3.5s ease-in-out infinite;
+  }
+  .cta .cta__spark--1 { left: 20%;  top: 16%;    font-size: 1.1rem; }
+  .cta .cta__spark--2 { right: 22%; top: 12%;    font-size: 1.5rem; animation-delay: -1s; }
+  .cta .cta__spark--3 { left: 9%;   bottom: 30%; font-size: 1.3rem; animation-delay: -2s; }
+  .cta .cta__spark--4 { right: 12%; bottom: 26%; font-size: 1rem;   animation-delay: -0.5s; }
+  .cta .cta__spark--5 { left: 48%;  bottom: 8%;  font-size: 1.2rem; animation-delay: -1.5s; }
+
+  /* tarjeta suave, como un lugar acogedor */
+  .cta .cta__inner_reveal {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+    background: rgba(255,255,255,0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 32px;
+    box-shadow: 0 24px 60px rgba(63,78,140,0.16);
+  }
+
+  .cta .cta__title {
+    display: inline-block;
+    margin: 0 0 1.25rem;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #3F4E8C;
+    background: #fff;
+    border: 1px solid rgba(106,140,194,0.35);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+  }
+
+  .cta .cta__heading {
+    font-family: 'Syne', 'Epilogue', sans-serif;
+    font-size: clamp(2rem, 5.5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-transform: none;
+    color: #2B3563;
+    margin: 0 auto 1rem;
+  }
+  .cta .cta__heading em {
+    font-style: normal;
+    background: linear-gradient(90deg, #3F6FC2, #7FA6E8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cta .medio {
+    font-family: 'Epilogue', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    line-height: 1.7;
+    color: #4a5a8a;
+    margin: 0 auto 2rem;
+    max-width: 520px;
+  }
+
+  .cta .cta__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+  .cta .cta__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.95rem 2rem;
+    border-radius: 999px;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .cta .cta__btn--primario {
+    background: linear-gradient(135deg, #3F4E8C, #5A82C8);
+    color: #fff;
+    box-shadow: 0 10px 26px rgba(63,78,140,0.35);
+  }
+  .cta .cta__btn--primario span { transition: transform 0.2s ease; }
+  .cta .cta__btn--primario:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(63,78,140,0.45); }
+  .cta .cta__btn--primario:hover span { transform: translateX(4px); }
+  .cta .cta__btn--suave {
+    background: #fff;
+    color: #3F4E8C;
+    border: 2px solid rgba(106,140,194,0.4);
+  }
+  .cta .cta__btn--suave:hover { background: #F2F7FE; border-color: #6A8CC2; transform: translateY(-3px); }
+
+  .cta .cta__chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .cta .cta__chips li {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #3F4E8C;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(106,140,194,0.3);
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    animation: flotar 7s ease-in-out infinite;
+  }
+  .cta .cta__chips li:nth-child(2) { animation-delay: -2s; }
+  .cta .cta__chips li:nth-child(3) { animation-delay: -4s; }
+
+  @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes brillar { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+
+  @media (max-width: 600px) {
+    .cta .cta__inner_reveal { border-radius: 24px; }
+    .cta .cta__buttons { flex-direction: column; align-items: center; }
+    .cta .cta__btn { width: 100%; max-width: 320px; }
+    .cta .cta__orb--1, .cta .cta__orb--4 { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta .cta__orb, .cta .cta__spark, .cta .cta__chips li { animation: none; }
+  }
+
+  @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .qs__inner { gap: 4rem; }
+    .mvv__grid { grid-template-columns: repeat(2, 1fr); }
+    .mvv__card--featured { grid-column: span 2; }
+  }
+  @media (max-width: 900px) {
+    .hero { height: auto; min-height: 340px; padding: 5rem 0 2rem; }
+    .hero__inner { padding: 0 clamp(1.5rem, 5vw, 3rem); }
+    .hero__title { font-size: clamp(2.4rem, 8vw, 4.5rem); letter-spacing: -1px; }
+    .hero__corner-badge { bottom: 2rem; right: clamp(1.5rem, 4vw, 3rem); }
+    .qs { padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem); }
+    .qs__inner { grid-template-columns: 1fr; gap: 3rem; }
+    .qs__img { height: 340px; }
+    .qs__float-card { bottom: 1rem; right: 1rem; }
+    .mvv { padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 3rem); }
+    .mvv__grid { grid-template-columns: 1fr; gap: 1rem; }
+    .mvv__card--featured { grid-column: span 1; }
+  }
+  @media (max-width: 600px) {
+    .hero { min-height: 300px; padding: 4rem 0 1.5rem; }
+    .hero__title { font-size: clamp(2rem, 10vw, 3rem); letter-spacing: -0.5px; }
+    .hero__sub { font-size: 0.7rem; letter-spacing: 2px; }
+    .hero__corner-badge { display: none; }
+    .hero__wave svg { height: 36px; }
+    .qs__img { height: 260px; }
+    .qs__img-outer { padding-left: 1rem; }
+    .qs__float-card { padding: 0.9rem 1.2rem; bottom: 0.75rem; right: 0.75rem; border-radius: 10px; }
+    .qs__float-num { font-size: 1.7rem; }
+    .qs__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; align-items: start; }
+    .qs__stat-div { display: none; }
+    .mvv__grid { gap: 0.85rem; }
+    .mvv__card { padding: 2rem 1.5rem 1.5rem; }
+    .mvv__title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+    .qs__title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+    .cta__heading { font-size: clamp(2.4rem, 12vw, 3.5rem); }
+    .medio { font-size: 0.9rem; }
+    .cta__inner_reveal button { min-width: 160px; width: 100%; max-width: 320px; }
+    .cta__buttons { flex-direction: column; align-items: center; }
+    .cromada { flex-direction: column; align-items: center; gap: 0.6rem; }
+  }
+  @media (max-width: 380px) {
+    .cta__heading { font-size: clamp(2rem, 13vw, 2.8rem); }
+    
+  }
+
+  /* ══ CTA · ajustes para celular ═════════════════════════ */
+.cta,
+.cta *,
+.cta *::before,
+.cta *::after { box-sizing: border-box; }
+
+@media (max-width: 600px) {
+  .cta { padding: 2.5rem 1rem; }
+
+  .cta .cta__inner_reveal {
+    padding: 1.75rem 1.1rem;
+    border-radius: 24px;
+  }
+
+  .cta .cta__title {
+    max-width: 100%;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    padding: 0.45rem 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .cta .cta__heading {
+    font-size: clamp(1.5rem, 7.2vw, 2.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  /* quita los saltos de línea forzados, que en celular quedan chuecos */
+  .cta .cta__heading br,
+  .cta .medio br { display: none; }
+
+  .cta .medio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    text-wrap: balance;
+  }
+
+  .cta .cta__buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 1.5rem;
+  }
+  .cta .cta__btn {
+    width: 100%;
+    max-width: none;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .cta .cta__chips { gap: 0.5rem; }
+  .cta .cta__chips li {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+    animation: none;   /* evita que floten desalineados */
+  }
+}
+</style>
+
+<!-- ══ SCRIPT ════════════════════════════════════════════════════════════ -->
+<script is:inline>
+(function () {
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ── Parallax hero ── */
+  const parallax = document.getElementById('hero-parallax');
+  if (parallax) {
+    window.addEventListener('scroll', () => {
+      parallax.style.transform = `translateY(${window.scrollY * 0.35}px)`;
+    }, { passive: true });
+  }
+
+  /* ── Count-up numbers ── */
+  const counters = document.querySelectorAll('.qs__stat-num[data-target]');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el     = e.target;
+      const target = +el.dataset.target;
+      const inc    = target / (1600 / 16);
+      let   cur    = 0;
+      const timer  = setInterval(() => {
+        cur += inc;
+        if (cur >= target) { cur = target; clearInterval(timer); }
+        el.textContent = Math.floor(cur);
+      }, 16);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => countObs.observe(c));
+
+})();
+</script>

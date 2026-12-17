@@ -1,0 +1,400 @@
+---
+/*
+  Impacto.astro  ·  src/components/Impacto.astro
+  ─────────────────────────────────────────────
+*/
+// Parser CSV mínimo (soporta comas y saltos de línea dentro de comillas)
+function parseCSV(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cur = '';
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; }
+        else q = false;
+      } else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); cur = ''; rows.push(row); row = [];
+    } else cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+function enlaceSeguro(u: string): string {
+  try {
+    const x = new URL(u);
+    return x.protocol === 'https:' ? x.href : '';
+  } catch {
+    return '';
+  }
+}
+
+async function cargarTarjetas() {
+  const url = import.meta.env.IMPACTO_SHEET_URL;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const [encabezado, ...filas] = parseCSV(await res.text());
+    const clave = encabezado.map((h) => h.trim().toLowerCase());
+
+    return filas
+      .filter((f) => f.some((celda) => celda.trim()))
+      .map((f) => {
+        const r: Record<string, string> = {};
+        clave.forEach((k, i) => (r[k] = (f[i] ?? '').trim()));
+        return {
+          titulo: r.titulo,
+          descripcion: r.descripcion,
+          dato: r.dato ?? '',
+          etiqueta: r.etiqueta,
+          enlace: enlaceSeguro(r.enlace ?? ''),
+            enlaceTexto: (r.enlace ?? '').includes('instagram.com')
+              ? 'Ver publicación en Instagram'
+              : 'Ver más',
+          imagenes: (r.imagenes ?? '')
+            .split(';')
+            .map((p) => p.trim())
+            .filter(Boolean)
+            .map((p) => {
+              const [src, alt = ''] = p.split('::');
+              return { src: src.trim(), alt: alt.trim() };
+            }),
+        };
+      })
+      // la tarjeta necesita al menos una imagen (el template usa imagenes[0])
+      .filter((t) => t.titulo && t.imagenes.length > 0);
+  } catch (e) {
+    console.warn('No se pudo leer la hoja de Impacto:', e);
+    return []; // o aquí podrías devolver tus tarjetas de respaldo
+  }
+}
+
+const tarjetas = await cargarTarjetas();
+---
+
+<section class="impacto" id="impacto" aria-labelledby="impacto-titulo">
+  <div class="impacto__nubes" aria-hidden="true"></div>
+
+  <div class="impacto__inner">
+    <header class="impacto__header">
+      <span class="chip">Nuestro impacto</span>
+      <h2 id="impacto-titulo" class="impacto__titulo">Lo que hemos construido juntos</h2>
+      <p class="impacto__intro">
+        Cada paso de esta comunidad empezó con alguien que se animó a compartir.
+        Esto es lo que hemos vivido hasta ahora.
+      </p>
+    </header>
+
+    <ul class="impacto__lista">
+      {tarjetas.map((t, i) => (
+        <li class={`impacto__item impacto__item--${(i % 3) + 1}`}>
+          <article class="icard" data-galeria>
+            <div class="icard__media">
+              <img
+                class="icard__img"
+                src={t.imagenes[0].src}
+                alt={t.imagenes[0].alt}
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                data-principal
+              />
+            </div>
+
+            {t.imagenes.length > 1 && (
+              <div class="icard__thumbs" role="group" aria-label={`Fotos de ${t.titulo}`}>
+                {t.imagenes.map((img, n) => (
+                  <button
+                    type="button"
+                    class="icard__thumb"
+                    aria-pressed={n === 0 ? 'true' : 'false'}
+                    aria-label={`Ver foto ${n + 1} de ${t.imagenes.length}`}
+                    data-src={img.src}
+                    data-alt={img.alt}
+                  >
+                    <img src={img.src} alt="" width="72" height="54" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div class="icard__body">
+              <span class="icard__etiqueta">{t.etiqueta}</span>
+              <h3 class="icard__titulo">{t.titulo}</h3>
+              {t.dato && <p class="icard__dato">{t.dato}</p>}
+              <p class="icard__texto">{t.descripcion}</p>
+              {t.enlace && (
+                <a class="icard__enlace" href={t.enlace} target="_blank" rel="noopener noreferrer">
+                  {t.enlaceTexto} <span aria-hidden="true">↗</span>
+                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              )}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="impacto__ola" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,50 C300,0 1000,90 1440,30 L1440,80 L0,80 Z" fill="#F6F8FD" />
+    </svg>
+  </div>
+</section>
+
+<style>
+  .impacto {
+    --i-navy: var(--navy, #3F4E8C);
+    --i-blue: var(--blue, #6A8CC2);
+    --i-sky: var(--sky, #8DB3E6);
+    --i-purple: var(--purple, #9378BD);
+    --i-purple-dk: var(--purple-dk, #7C62AE);
+    --i-noche: var(--noche, #1B2347);
+    --i-ink: var(--ink, #2B3563);
+    --i-muted: var(--muted, #55608a);
+    --i-gold: #f0c04f;
+
+    position: relative;
+    overflow: hidden;
+    padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 6vw, 6rem) clamp(6rem, 10vw, 8rem);
+    /* cielo: de azul atardecer arriba a celeste claro abajo */
+    background:
+      radial-gradient(ellipse 50% 30% at 85% 8%, rgba(242, 163, 188, 0.35), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 10% 0%, rgba(147, 120, 189, 0.35), transparent 70%),
+      linear-gradient(180deg, #6A78B0 0%, #8DA6D8 40%, #C9DBF3 100%);
+  }
+
+  /* nubes suaves */
+  .impacto__nubes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 18% 6% at 14% 30%, rgba(255, 255, 255, 0.35), transparent 70%),
+      radial-gradient(ellipse 22% 7% at 80% 22%, rgba(255, 255, 255, 0.3), transparent 70%),
+      radial-gradient(ellipse 16% 6% at 60% 62%, rgba(255, 255, 255, 0.25), transparent 70%);
+  }
+
+  .impacto__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .impacto__header {
+    max-width: 640px;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+  }
+  .impacto .chip {
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--i-navy);
+    border-color: rgba(63, 78, 140, 0.25);
+  }
+  .impacto__titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin: 0 0 0.9rem;
+    text-shadow: 0 2px 18px rgba(27, 35, 71, 0.35);
+  }
+  .impacto__intro {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+    text-shadow: 0 1px 10px rgba(27, 35, 71, 0.35);
+  }
+
+  /* cuadrícula: se adapta sola, aunque agregues más tarjetas */
+  .impacto__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 1.5rem;
+  }
+
+  /* ── tarjeta ── */
+  .icard {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    border-top: 6px solid var(--i-navy);
+    box-shadow: 0 18px 40px rgba(27, 35, 71, 0.22);
+  }
+  .impacto__item--2 .icard { border-top-color: var(--i-blue); }
+  .impacto__item--3 .icard { border-top-color: var(--i-purple); }
+
+  .icard__media {
+    aspect-ratio: 4 / 5;      /* antes 4 / 3 */
+    background: #E8EEF8;
+    overflow: hidden;
+  }
+  .icard__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;      /* antes cover */
+  }
+
+  /* miniaturas */
+  .icard__thumbs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem 0;
+  }
+  .icard__thumb {
+    flex: 0 0 auto;
+    width: 58px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #E8EEF8;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .icard__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .icard__thumb:hover { opacity: 1; }
+  .icard__thumb[aria-pressed='true'] {
+    opacity: 1;
+    border-color: var(--i-navy);
+  }
+  .icard__thumb:focus-visible {
+    outline: 3px solid var(--i-gold);
+    outline-offset: 2px;
+    opacity: 1;
+  }
+
+  .icard__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.35rem 1.5rem;
+  }
+  .icard__etiqueta {
+    align-self: flex-start;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--i-purple-dk);
+    background: rgba(147, 120, 189, 0.12);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+  }
+  .icard__titulo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--i-navy);
+    margin: 0.35rem 0 0;
+  }
+  .icard__dato {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--i-purple-dk);
+    margin: 0;
+    line-height: 1.1;
+  }
+  .icard__texto {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--i-muted);
+    margin: 0;
+  }
+
+  .icard__enlace {
+  align-self: flex-start;
+  margin-top: 0.7rem;
+  padding: 0.5rem 1rem;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--i-navy);
+  text-decoration: none;
+  border: 2px solid rgba(106, 140, 194, 0.4);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.icard__enlace:hover,
+.icard__enlace:focus-visible {
+  background: var(--i-navy);
+  color: #fff;
+  border-color: var(--i-navy);
+}
+.icard__enlace:focus-visible {
+  outline: 3px solid var(--i-gold);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+  /* ola de transición hacia la siguiente sección */
+  .impacto__ola {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 2;
+    line-height: 0;
+  }
+  .impacto__ola svg {
+    width: 100%;
+    height: 56px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .icard__thumb { transition: none; }
+  }
+</style>
+
+<script>
+  // Cambia la foto principal de cada tarjeta al elegir una miniatura.
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((card) => {
+    const principal = card.querySelector<HTMLImageElement>('[data-principal]');
+    const botones = card.querySelectorAll<HTMLButtonElement>('.icard__thumb');
+    if (!principal || botones.length === 0) return;
+
+    botones.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        principal.src = btn.dataset.src ?? principal.src;
+        principal.alt = btn.dataset.alt ?? '';
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+  });
+</script>

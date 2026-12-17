@@ -1,0 +1,299 @@
+---
+// src/components/WelcomeScreen.astro
+const palabra1 = "HUMANAMENTE";
+const palabra2 = "LÍDER";
+// Colores de las letras de LÍDER, igual que en el logo
+const coloresLider = ["#6A8CC2", "#9378BD", "#8DB3E6", "#9378BD", "#6A8CC2"];
+---
+
+<div id="welcome-screen">
+  <canvas id="ws-particles"></canvas>
+  <div class="welcome-content">
+    <div class="logo-wrap">
+      <img src="/Imagenes/logo-trans.png" alt="Logo Humanamente Líder" />
+    </div>
+
+    <h1 class="welcome-title" aria-label="Humanamente Líder">
+      <div class="palabra palabra--1" aria-hidden="true">
+        {palabra1.split("").map((l, i) => (
+          <span class="letter" style={`animation-delay: ${0.3 + i * 0.05}s`}>{l}</span>
+        ))}
+      </div>
+      <div class="palabra palabra--2" aria-hidden="true">
+        {palabra2.split("").map((l, i) => (
+          <span
+            class="letter"
+            style={`animation-delay: ${0.9 + i * 0.07}s; color: ${coloresLider[i]}`}
+          >{l}</span>
+        ))}
+      </div>
+    </h1>
+
+    <p class="welcome-sub">Inspira · Conecta · Transforma</p>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <div class="divider"></div>
+  </div>
+  <div class="shimmer"></div>
+</div>
+
+<style>
+  #welcome-screen {
+    --navy:   #3F4E8C;
+    --blue:   #6A8CC2;
+    --sky:    #8DB3E6;
+    --purple: #9378BD;
+    --pink:   #F2A3BC;
+    --cream:  #E8EEF8;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #E8EEF8 0%, #dde5f6 50%, #ece4f3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    overflow: hidden;
+  }
+
+  #welcome-screen.hide {
+    opacity: 0;
+    transform: scale(1.05);
+    pointer-events: none;
+  }
+
+  #ws-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Brillo que barre la pantalla */
+  .shimmer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+    animation: shimmer 3s ease-in-out 2.4s infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes shimmer {
+    0%   { transform: translateX(-300px); }
+    100% { transform: translateX(110vw); }
+  }
+
+  .welcome-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1.5rem;
+  }
+
+  /* Logo: entra con rotación + escala + rebote elástico */
+  .logo-wrap {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 1.5rem;
+    background: #ffffff;
+    border: 1.5px solid rgba(141, 179, 230, 0.5);
+    border-radius: 50%;
+    box-shadow: 0 8px 28px rgba(63, 78, 140, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.4) rotate(-180deg);
+    animation: logoIn 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+  }
+
+  .logo-wrap img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  @keyframes logoIn {
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  /* Título en dos líneas: las letras suben con easing cinematográfico */
+  .welcome-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0 0.8rem;
+  }
+
+  .palabra {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .letter {
+    display: inline-block;
+    font-family: 'DM Sans', 'Century Gothic', sans-serif;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(60px);
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .palabra--1 .letter {
+    font-size: clamp(1.6rem, 6.5vw, 3.2rem);
+    letter-spacing: 0.1em;
+    color: var(--navy);
+  }
+
+  .palabra--2 .letter {
+    font-size: clamp(3rem, 13vw, 6rem);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+  }
+
+  @keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Subtítulo */
+  .welcome-sub {
+    font-family: 'DM Sans', 'Century Gothic', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 1.8rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: subIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+  }
+
+  @keyframes subIn {
+    to { opacity: 0.7; transform: translateY(0); }
+  }
+
+  /* Línea divisora que crece desde el centro */
+  .divider {
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    border-radius: 2px;
+    animation: lineGrow 0.6s ease-out 1.9s forwards;
+    margin-bottom: 1.8rem;
+  }
+
+  @keyframes lineGrow {
+    to { width: 56px; }
+  }
+
+  /* Barra de progreso */
+  .progress-bar {
+    width: 160px;
+    height: 3px;
+    background: rgba(63, 78, 140, 0.14);
+    border-radius: 2px;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 0.4s ease 1.9s forwards;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--sky), var(--purple), var(--pink));
+    border-radius: 2px;
+    animation: fillBar 2s ease 1.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes fillBar {
+    to { width: 100%; }
+  }
+</style>
+
+<script>
+  // --- Partículas de fondo (colores de la paleta) ---
+  const canvas = document.getElementById('ws-particles') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const colores = ['242,163,188', '147,120,189', '141,179,230', '106,140,194']; // rosa, morado, cielo, azul
+
+  const particles = Array.from({ length: 55 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.2 + 0.6,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: -(Math.random() * 0.45 + 0.1),
+    a: Math.random() * 0.35 + 0.2,
+    c: colores[Math.floor(Math.random() * colores.length)],
+  }));
+
+  let animId = 0;
+  function drawParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${p.c},${p.a})`;
+      ctx.fill();
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < -5) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    }
+    animId = requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  // --- Cierre de la pantalla ---
+  const MIN_DURATION = 3500; // ← duración mínima en ms (la animación completa dura ~3.5 s)
+  const start = Date.now();
+
+  function cerrar() {
+    const elapsed = Date.now() - start;
+    const remaining = Math.max(0, MIN_DURATION - elapsed);
+
+    setTimeout(() => {
+      const screen = document.getElementById('welcome-screen');
+      if (screen) {
+        screen.classList.add('hide');
+        screen.addEventListener('transitionend', () => {
+          cancelAnimationFrame(animId);
+          screen.remove();
+        }, { once: true });
+      }
+    }, remaining);
+  }
+
+  if (document.readyState === 'complete') cerrar();
+  else window.addEventListener('load', cerrar);
+
+  // Descomenta para no mostrar en visitas repetidas:
+  // if (sessionStorage.getItem('visited')) {
+  //   document.getElementById('welcome-screen')?.remove();
+  // } else {
+  //   sessionStorage.setItem('visited', 'true');
+  // }
+</script>

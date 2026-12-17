@@ -1,0 +1,29 @@
+---
+import CarruselAliados from '../components/CarruselAliados.astro';
+---
+
+<div class="pagina">
+  <CarruselAliados />
+
+  <section class="unete">
+    <h2>¿Tu organización quiere unirse?</h2>
+    <a class="btn" href="/Contacto">Escríbenos</a>
+  </section>
+</div>
+
+<style>
+  .pagina { padding-top: 72px; background: #E4DAF7; }
+  .unete {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem;
+    padding: 2rem 1.5rem; text-align: center; background: #D6C8F2; color: #3F3470;
+    font-family: 'DM Sans', 'Century Gothic', sans-serif;
+  }
+  .unete h2 { margin: 0; font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+  .btn {
+    padding: 0.7rem 1.6rem; border-radius: 8px; font-weight: 700; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none;
+    background: #7566B5; color: #fff; transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn:hover { background: #F2A3BC; color: #3F3470; transform: translateY(-3px); }
+  @media (max-width: 768px) { .pagina { padding-top: 64px; } }
+</style>

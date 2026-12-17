@@ -1,0 +1,448 @@
+---
+// src/components/Herramientas.astro
+import HistoriasReales from "./HistoriasReales.astro";
+import LogrosInvisibles from "./LogrosInvisibles.astro";
+import CartasAnonimas from "./CartasAnonimas.astro";
+import PrimerosAuxilios from "./PrimerosAuxilios.astro";
+import Recursos from "./Recursos.astro";
+
+// Para agregar o quitar una sección: edita esta lista.
+// `id` es lo que se ve en la URL (/herramientas#historias).
+// `color` es el acento de la tarjeta (variable de tu paleta).
+const secciones = [
+  {
+    id: "historias",
+    emoji: "📖",
+    titulo: "Historias reales",
+    desc: "Cuenta la tuya y lee las de otros líderes.",
+    color: "var(--navy)",
+    Componente: HistoriasReales,
+  },
+  {
+    id: "logros",
+    emoji: "🎉",
+    titulo: "Logros invisibles",
+    desc: "Celebra lo que no sale en tu currículum.",
+    color: "color-mix(in srgb, var(--blue) 70%, var(--navy))",
+    Componente: LogrosInvisibles,
+  },
+  {
+    id: "cartas",
+    emoji: "📨",
+    titulo: "Cartas de ánimo",
+    desc: "Escribe o recibe palabras de apoyo.",
+    color: "color-mix(in srgb, var(--sky) 45%, var(--navy))",
+    Componente: CartasAnonimas,
+  },
+  {
+    id: "primeros-auxilios",
+    emoji: "🏥",
+    titulo: "Primeros auxilios emocionales",
+    desc: "Una pequeña ayuda para dar el siguiente paso.",
+    color: "color-mix(in srgb, var(--purple) 60%, var(--navy))",
+    Componente: PrimerosAuxilios,
+  },
+  {
+    id: "recursos",
+    emoji: "📚",
+    titulo: "Recursos que pueden ayudarte",
+    desc: "Para cuidar tu bienestar emocional y organizarte.",
+    color: "color-mix(in srgb, var(--blue) 50%, var(--noche))",
+    Componente: Recursos,
+  },
+];
+---
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Herramientas para <span>cuidarte</span> y cuidar a otros</h1>
+      <p>
+        Elige lo que necesitas hoy. Cada herramienta se abre aquí mismo, sin
+        sacarte de la página.
+      </p>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C360,90 1080,0 1440,50 L1440,80 L0,80 Z" fill="var(--cream)"></path>
+    </svg>
+  </section>
+
+  <div class="herramientas">
+    <!-- ÍNDICE -->
+    <nav class="indice" aria-label="Herramientas disponibles">
+      <ul>
+        {secciones.map((s) => (
+          <li>
+            <button
+              type="button"
+              class="tarjeta"
+              id={`tarjeta-${s.id}`}
+              data-seccion={s.id}
+              aria-expanded="false"
+              aria-controls={`panel-${s.id}`}
+              style={`--acento: ${s.color}`}
+            >
+              <span class="emoji" aria-hidden="true">{s.emoji}</span>
+              <span class="texto">
+                <strong>{s.titulo}</strong>
+                <span class="desc">{s.desc}</span>
+              </span>
+              <span class="estado" aria-hidden="true"></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- PANELES: aquí se pegan los componentes -->
+    <div class="paneles">
+      {secciones.map((s) => {
+        const Componente = s.Componente;
+        return (
+          <section
+            class="panel"
+            id={`panel-${s.id}`}
+            role="region"
+            aria-labelledby={`tarjeta-${s.id}`}
+            style={`--acento: ${s.color}`}
+            hidden
+          >
+            <div class="panel-barra">
+              <h2>{s.emoji} {s.titulo}</h2>
+              <button type="button" class="cerrar" data-cerrar aria-label={`Cerrar ${s.titulo}`}>
+                Cerrar
+              </button>
+            </div>
+            <div class="panel-contenido">
+              <Componente />
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <p class="vacio" id="mensaje-vacio">
+      Toca una tarjeta para abrir su herramienta.
+    </p>
+  </div>
+
+  <!-- Sin JavaScript, que todo se vea abierto -->
+  <noscript>
+    <style>
+      .panel[hidden] { display: block !important; }
+      .vacio, .cerrar { display: none !important; }
+    </style>
+  </noscript>
+
+<script>
+  const tarjetas = Array.from(document.querySelectorAll<HTMLButtonElement>(".tarjeta"));
+  const paneles = Array.from(document.querySelectorAll<HTMLElement>(".panel"));
+  const vacio = document.getElementById("mensaje-vacio");
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const idPanel = (id: string) => `panel-${id}`;
+
+  // Abre una sección (y cierra las demás). Si id es null, cierra todo.
+  function mostrar(id: string | null, { desplazar = true, actualizarUrl = true } = {}) {
+    tarjetas.forEach((t) => {
+      const activa = t.dataset.seccion === id;
+      t.setAttribute("aria-expanded", String(activa));
+    });
+    paneles.forEach((p) => {
+      p.hidden = p.id !== (id ? idPanel(id) : "");
+    });
+    if (vacio) vacio.hidden = id !== null;
+
+    if (actualizarUrl) {
+      const url = id ? `#${id}` : window.location.pathname + window.location.search;
+      history.replaceState(null, "", url);
+    }
+
+    if (id && desplazar) {
+      const panel = document.getElementById(idPanel(id));
+      panel?.scrollIntoView({
+        behavior: reducirMovimiento.matches ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  }
+
+  tarjetas.forEach((t) => {
+    t.addEventListener("click", () => {
+      const id = t.dataset.seccion!;
+      // Tocar la tarjeta abierta la cierra
+      const yaAbierta = t.getAttribute("aria-expanded") === "true";
+      mostrar(yaAbierta ? null : id, { desplazar: !yaAbierta });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-cerrar]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const panel = b.closest<HTMLElement>(".panel");
+      const id = panel?.id.replace("panel-", "");
+      mostrar(null);
+      // Devuelve el foco a su tarjeta para quien navega con teclado
+      if (id) document.getElementById(`tarjeta-${id}`)?.focus();
+    });
+  });
+
+  // Enlaces directos: /herramientas#cartas
+  function desdeHash(desplazar: boolean) {
+    const id = window.location.hash.replace("#", "");
+    const existe = tarjetas.some((t) => t.dataset.seccion === id);
+    mostrar(existe ? id : null, { desplazar, actualizarUrl: false });
+  }
+
+  window.addEventListener("hashchange", () => desdeHash(true));
+  desdeHash(true);
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: clamp(4rem, 10vw, 7rem) 1.5rem clamp(5rem, 11vw, 8rem);
+    background-image:
+      linear-gradient(160deg, rgba(43, 53, 99, 0.65) 0%, rgba(63, 78, 140, 0.25) 100%),
+      url("/Imagenes/fondo-herramientas.jpeg");
+    background-size: cover;       /* estira para cubrir, sin repetir */
+    background-position: center;  /* recorta desde el centro */
+    background-repeat: no-repeat; /* evita el mosaico */
+    color: var(--white);
+  }
+  .hero-inner {
+    max-width: 62rem;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5.5vw, 3.75rem);
+    line-height: 1.08;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .hero h1 span {
+    color: var(--sky);
+  }
+  .hero p {
+    margin: 0;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(40px, 6vw, 80px);
+    display: block;
+  }
+
+  /* ---------- Contenedor ---------- */
+  .herramientas {
+    background: linear-gradient(180deg, var(--cream) 0%, #dbe6f6 100%);
+    padding: 0 1.5rem clamp(3rem, 8vw, 6rem);
+  }
+  .indice,
+  .paneles,
+  .vacio {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---------- Índice ---------- */
+  .indice {
+    /* sube un poco sobre el hero para que las tarjetas "floten" */
+    margin-top: calc(-1 * clamp(1.5rem, 4vw, 5rem));
+    position: relative;
+  }
+  /* Flex con filas centradas: sirve para 5 tarjetas (3 + 2) o cualquier cantidad */
+  .indice ul {
+    --espacio: 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio);
+  }
+  .indice li {
+    flex: 0 1 100%;
+    display: flex;
+  }
+  @media (min-width: 40rem) {
+    .indice li { flex-basis: calc((100% - var(--espacio)) / 2); }
+  }
+  @media (min-width: 56rem) {
+    .indice li { flex-basis: calc((100% - 2 * var(--espacio)) / 3); }
+  }
+  /* Escritorio: las 5 tarjetas en una sola fila */
+  @media (min-width: 70rem) {
+    .indice li { flex-basis: calc((100% - 4 * var(--espacio)) / 5); }
+    .indice .tarjeta {
+      grid-template-columns: 1fr;
+      grid-template-areas: "emoji" "texto" "estado";
+      gap: 0.6rem;
+    }
+  }
+
+  .tarjeta {
+    --acento: var(--navy);
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "emoji texto" "estado estado";
+    gap: 0.4rem 0.9rem;
+    align-items: start;
+    text-align: left;
+    font: inherit;
+    color: var(--noche);
+    background: var(--white);
+    border: 2px solid #d3e0f5;
+    border-top: 6px solid var(--acento);
+    border-radius: 1.1rem 1.1rem 1.1rem 0.4rem;
+    padding: 1.1rem 1.1rem 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--acento) 55%, transparent);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .tarjeta:hover {
+    transform: translateY(-3px);
+  }
+  .tarjeta:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+  .emoji {
+    grid-area: emoji;
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+  .texto {
+    grid-area: texto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .texto strong {
+    font-size: 1.02rem;
+    line-height: 1.25;
+    color: var(--acento);
+  }
+  .desc {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #44588a;
+  }
+  /* Indicador "Abrir / Abierta": relleno azul translúcido, sin borde; en hover el azul se intensifica y la letra pasa a dorado */
+  .estado {
+    grid-area: estado;
+    justify-self: start;
+    margin-top: 0.4rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: rgba(106, 140, 194, 0.2);
+    border: none;
+    border-radius: 0.7rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .estado::before {
+    content: "Abrir";
+  }
+  .tarjeta:hover .estado,
+  .tarjeta:focus-visible .estado {
+    background: rgba(63, 78, 140, 0.92);
+    color: #f0c04f;
+  }
+  .tarjeta[aria-expanded="true"] {
+    border-color: var(--acento);
+    background: color-mix(in srgb, var(--acento) 7%, var(--white));
+  }
+  .tarjeta[aria-expanded="true"] .estado {
+    background: rgba(106, 140, 194, 0.35);
+  }
+  .tarjeta[aria-expanded="true"] .estado::before {
+    content: "Abierta";
+  }
+
+  /* ---------- Paneles ---------- */
+  .paneles {
+    margin-top: 2rem;
+  }
+  .panel {
+    --acento: var(--navy);
+    scroll-margin-top: 6rem;
+    background: var(--white);
+    border-radius: 1.5rem;
+    border-left: 6px solid var(--acento);
+    box-shadow: 0 20px 50px -28px rgba(63, 78, 140, 0.5);
+    overflow: hidden;
+    animation: abrir 0.28s ease-out;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  @keyframes abrir {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .panel-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: color-mix(in srgb, var(--sky) 22%, var(--white));
+  }
+  .panel-barra h2 {
+    margin: 0;
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    color: var(--acento);
+  }
+  .cerrar {
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--acento);
+    background: transparent;
+    border: 2px solid var(--acento);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cerrar:hover {
+    background: var(--acento);
+    color: var(--white);
+  }
+  .cerrar:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+  }
+  .panel-contenido {
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  /* ---------- Mensaje inicial ---------- */
+  .vacio {
+    margin-top: 2rem;
+    text-align: center;
+    color: #44588a;
+    font-size: 0.95rem;
+  }
+  .vacio[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta, .cerrar, .estado { transition: none; }
+    .tarjeta:hover { transform: none; }
+    .panel { animation: none; }
+  }
+</style>

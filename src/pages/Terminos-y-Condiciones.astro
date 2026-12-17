@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Terminos from "../components/Terminos.astro";
+---
+
+<Layout>
+    <Header />
+    <Terminos />
+    <Footer />
+</Layout>
+
+<style is:global>
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1;
+}
+h1 {
+    font-family: 'DM Sans', 'Century Gothic', sans-serif;
+    text-align: center;
+    margin-top: 40px;
+    color: var(--navy);
+}
+</style>

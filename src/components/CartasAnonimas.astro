@@ -1,0 +1,118 @@
+---
+// src/components/CartasAnonimas.astro  (Cartas de ánimo)
+// La "clave" es la parte final del enlace del Padlet:
+// https://padlet.com/HMENTE_LIDER/cartas-de-animo-ucyxg5sdix3yg696  →  ucyxg5sdix3yg696
+// Compruébala en Padlet: Compartir > "Insertar en tu blog o sitio web" y mira lo que sigue a padlet.com/embed/
+const PADLET_KEY = "ucyxg5sdix3yg696";
+const embedUrl = `https://padlet.com/embed/${PADLET_KEY}`;
+const padletUrl = "https://padlet.com/HMENTE_LIDER/cartas-de-animo-ucyxg5sdix3yg696";
+---
+
+<div class="cartas">
+  <div class="intro">
+    <p class="lead">Nuestro Padlet de cartas está disponible para ti.</p>
+    <p>En él podrás:</p>
+    <ul>
+      <li>Escribir y leer mensajes motivacionales.</li>
+      <li>Enviar palabras de apoyo.</li>
+      <li>Crear una red de apoyo mutuo entre líderes.</li>
+    </ul>
+  </div>
+
+  <div class="tablero">
+    <iframe
+      src={embedUrl}
+      title="Tablero de cartas de ánimo de Humanamente Líder"
+      loading="lazy"
+      allow="camera; microphone; geolocation; clipboard-write"
+    ></iframe>
+  </div>
+
+  <div class="acciones">
+    <a class="boton" href={padletUrl} target="_blank" rel="noopener noreferrer">
+      Abrir en pestaña nueva
+    </a>
+    <p class="nota">
+      El tablero lo aloja Padlet, que recibe datos básicos de quien lo usa.
+    </p>
+  </div>
+</div>
+
+<style>
+  .cartas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .intro {
+    max-width: 62ch;
+    color: #44588a;
+    line-height: 1.65;
+  }
+  .intro p {
+    margin: 0 0 0.6rem;
+  }
+  .intro ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .intro li {
+    margin-bottom: 0.25rem;
+  }
+  .lead {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Tablero incrustado */
+  .tablero {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid #d3e0f5;
+  }
+  .tablero iframe {
+    display: block;
+    width: 100%;
+    height: clamp(460px, 75vh, 720px);
+    border: 0;
+  }
+
+  /* Acciones */
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .boton {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--navy);
+    background: rgba(106, 140, 194, 0.2);
+    border-radius: 0.7rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .boton:hover,
+  .boton:focus-visible {
+    background: rgba(63, 78, 140, 0.92);
+    color: #f0c04f;
+  }
+  .boton:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+  .nota {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #5b6c99;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton { transition: none; }
+  }
+</style>

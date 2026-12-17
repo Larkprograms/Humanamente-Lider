@@ -1,0 +1,110 @@
+---
+// src/components/HistoriasReales.astro
+// La "clave" es la parte final del enlace del Padlet:
+// https://padlet.com/HMENTE_LIDER/historias-reales-jgr8g1k6wwj24d4z  →  jgr8g1k6wwj24d4z
+// Compruébala en Padlet: Compartir > "Insertar en tu blog o sitio web" y mira lo que sigue a padlet.com/embed/
+const PADLET_KEY = "jgr8g1k6wwj24d4z";
+const embedUrl = `https://padlet.com/embed/${PADLET_KEY}`;
+const padletUrl = "https://padlet.com/HMENTE_LIDER/historias-reales-jgr8g1k6wwj24d4z";
+---
+
+<div class="historias">
+  <div class="intro">
+    <p class="lead">Comparte tu historia con nosotros en el tablero de aquí abajo.</p>
+    <p>
+      Este es un espacio seguro donde puedes contarnos tanto logros como fracasos.
+      Aunque a nadie le gusta fracasar, es esencial para crecer, y también debemos
+      aplaudirnos ante una derrota.
+    </p>
+  </div>
+
+  <div class="tablero">
+    <iframe
+      src={embedUrl}
+      title="Tablero de historias reales de Humanamente Líder"
+      loading="lazy"
+      allow="camera; microphone; geolocation; clipboard-write"
+    ></iframe>
+  </div>
+
+  <div class="acciones">
+    <a class="boton" href={padletUrl} target="_blank" rel="noopener noreferrer">
+      Abrir en pestaña nueva
+    </a>
+    <p class="nota">
+      El tablero lo aloja Padlet, que recibe datos básicos de quien lo usa.
+    </p>
+  </div>
+</div>
+
+<style>
+  .historias {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .intro {
+    max-width: 62ch;
+    color: #44588a;
+    line-height: 1.65;
+  }
+  .intro p {
+    margin: 0 0 0.6rem;
+  }
+  .lead {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Tablero incrustado */
+  .tablero {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px solid #d3e0f5;
+  }
+  .tablero iframe {
+    display: block;
+    width: 100%;
+    height: clamp(460px, 75vh, 720px);
+    border: 0;
+  }
+
+  /* Acciones */
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .boton {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--navy);
+    background: rgba(106, 140, 194, 0.2);
+    border-radius: 0.7rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .boton:hover,
+  .boton:focus-visible {
+    background: rgba(63, 78, 140, 0.92);
+    color: #f0c04f;
+  }
+  .boton:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+  .nota {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #5b6c99;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boton { transition: none; }
+  }
+</style>

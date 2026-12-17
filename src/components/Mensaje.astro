@@ -1,0 +1,205 @@
+---
+// Hero.astro · Humanamente LÍDER
+// Uso: <Hero />  o  <Hero videoSrc="/videos/mi-video.mp4" poster="/img/poster.jpg" />
+interface Props {
+  videoSrc?: string; // video en /public/videos/...
+  poster?: string;   // imagen que se ve mientras carga el video (opcional)
+}
+
+const {
+  videoSrc = '/videos/hero-humanamente.mp4', // ← pon aquí tu video
+  poster,
+} = Astro.props;
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-titulo">
+  <!-- VIDEO DE FONDO -->
+  <video autoplay muted loop playsinline class="hero__video" poster={poster} aria-hidden="true">
+    <source src={videoSrc} type="video/mp4" />
+  </video>
+
+  <!-- OVERLAY -->
+  <div class="hero__overlay"></div>
+
+  <!-- CONTENIDO -->
+  <div class="hero__content">
+    <span class="hero__tag">Comunidad de líderes de América Latina</span>
+    <h1 class="hero__title" id="hero-titulo">
+      No necesitas demostrar tu valor<br /><span>para merecer estar aquí</span>
+    </h1>
+    <p class="hero__sub">
+      Un espacio para líderes y agentes de cambio. Comparte historias reales,
+      celebra tus logros invisibles y encuentra una red que te apoya.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primario" href="#escucha">Comparte tu historia</a>
+      <a class="btn btn--suave" href="#contacto">Contáctanos</a>
+    </div>
+  </div>
+
+  <!-- SCROLL INDICATOR -->
+  <div class="hero__scroll" aria-hidden="true">
+    <span>Descubre</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600&display=swap');
+
+  .hero {
+    --navy: #4a5b8c;
+    --navy-deep: #2f3b66;
+    --sky: #8fb4de;
+    --violet: #9b7fb0;
+    --pink: #f0a8bf;
+    --oro: #f3d27a;
+
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    /* Se ve mientras no haya video */
+    background: linear-gradient(150deg, var(--navy-deep) 0%, var(--navy) 55%, var(--violet) 100%);
+  }
+  .hero *, .hero *::before, .hero *::after { box-sizing: border-box; }
+
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(47, 59, 102, 0.86) 0%,
+      rgba(74, 91, 140, 0.55) 50%,
+      rgba(155, 127, 176, 0.3) 100%
+    );
+    z-index: 1;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    padding: 0 clamp(1.5rem, 6vw, 7rem);
+    max-width: 760px;
+    animation: heroFadeUp 0.9s cubic-bezier(0.22, 0.8, 0.36, 1) both;
+  }
+
+  .hero__tag {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--navy-deep);
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero__title {
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin: 0 0 1rem;
+  }
+  .hero__title span { color: var(--oro); }
+
+  .hero__sub {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.7;
+    margin: 0 0 2rem;
+    max-width: 520px;
+  }
+
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .btn--primario { background: var(--oro); color: var(--navy-deep); }
+  .btn--primario:hover { box-shadow: 0 8px 24px rgba(243, 210, 122, 0.4); }
+  .btn--suave {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+  }
+  .btn--suave:hover { background: rgba(255, 255, 255, 0.24); }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 2rem;
+    right: clamp(1.5rem, 4vw, 3rem);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero__scroll span {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    writing-mode: vertical-rl;
+  }
+  .hero__scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--oro), transparent);
+    animation: scrollPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+    50%      { opacity: 1;   transform: scaleY(1);   transform-origin: top; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__content, .hero__scroll-line { animation: none; }
+  }
+
+  @media (max-width: 768px) {
+    .hero { height: 75vh; min-height: 440px; }
+    .hero__content { padding: 0 clamp(1.2rem, 5vw, 2.5rem); max-width: 100%; }
+    .hero__title { font-size: clamp(1.9rem, 7.5vw, 2.8rem); }
+    .hero__sub { font-size: 0.92rem; max-width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .hero { height: auto; min-height: 85vh; padding: 4rem 0; }
+    .hero__tag { font-size: 0.72rem; }
+    .hero__title { font-size: clamp(1.7rem, 8.5vw, 2.3rem); margin-bottom: 0.75rem; }
+    .hero__sub { font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.5rem; }
+    .hero__scroll { display: none; }
+  }
+</style>

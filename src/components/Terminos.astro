@@ -1,0 +1,387 @@
+---
+// src/pages/terminos.astro · Humanamente LÍDER
+// Los textos están en `secciones`: edítalos ahí. Revisa las constantes de abajo antes de publicar.
+const nombre = "Humanamente LÍDER";
+const correo = "humanamente.lider07@gmail.com"; // ← cambia por tu correo real
+const instagram = "https://www.instagram.com/humanamente__lider/";
+const instagramUser = "@humanamente__lider";
+const jurisdiccion = "Jalisco, México"; // ← confirma tu jurisdicción
+const actualizacion = "21 de noviembre de 2026";
+
+type Bloque =
+  | { t: "p"; x: string }
+  | { t: "ul"; x: string[] }
+  | { t: "callout"; k: "info" | "warning"; x: string };
+type Seccion = { numero: string; titulo: string; tag: string; bloques: Bloque[]; contacto?: boolean };
+
+const secciones: Seccion[] = [
+  {
+    numero: "01", titulo: "Información General", tag: "GENERAL",
+    bloques: [
+      { t: "p", x: `<strong>${nombre}</strong> es un espacio creado para líderes y agentes de cambio de América Latina. Se basa en una de las siete ideas con las que la Academia Latinoamericana de Liderazgo (LALA) define el liderazgo: un líder se cuida a sí mismo para poder cuidar a los demás.` },
+      { t: "p", x: "En este sitio puedes:" },
+      { t: "ul", x: ["Compartir y leer historias reales de liderazgo.", "Enviar y leer cartas de ánimo.", "Celebrar logros invisibles.", "Conocer organizaciones juveniles de nuestra red de aliados.", "Usar herramientas de primeros auxilios emocionales y recursos de bienestar, productividad y liderazgo."] },
+      { t: "callout", k: "info", x: `Todo el contenido tiene fines informativos y de acompañamiento. ${nombre} puede actualizar, modificar o retirar contenidos y secciones en cualquier momento.` },
+    ],
+  },
+  {
+    numero: "02", titulo: "Uso del Sitio Web", tag: "USO",
+    bloques: [
+      { t: "p", x: "Este es un espacio seguro y de apoyo mutuo. Te pedimos usarlo con respeto, honestidad y conforme a la ley." },
+      { t: "p", x: "No está permitido:" },
+      { t: "ul", x: ["Publicar contenido discriminatorio, violento, de acoso o que incite al odio.", "Compartir información falsa, o datos personales de otras personas sin su permiso.", "Suplantar la identidad de alguien más.", "Enviar spam, publicidad no solicitada o enlaces maliciosos.", "Intentar vulnerar, sobrecargar o acceder sin autorización a los sistemas del sitio."] },
+      { t: "callout", k: "warning", x: "Podemos retirar contenido o restringir el acceso a quien incumpla estas condiciones, sin perjuicio de las acciones legales que correspondan." },
+    ],
+  },
+  {
+    numero: "03", titulo: "Contenido que Compartes", tag: "CONTENIDO",
+    bloques: [
+      { t: "p", x: "Cuando envías una historia, una carta de ánimo, un logro invisible o tus respuestas en nuestros formularios, <strong>tú conservas la autoría</strong> de lo que escribes." },
+      { t: "p", x: "Al enviarlo, nos autorizas a publicarlo en este sitio y en nuestro Instagram, de forma anónima o con tu nombre y enlace a redes si así lo indicas. Además:" },
+      { t: "ul", x: ["Podemos hacer ajustes menores de extensión, claridad o moderación, sin cambiar el sentido de lo que compartes.", "Puedes pedirnos que retiremos tu contenido escribiéndonos al correo de contacto.", "Eres responsable de que lo que compartas sea tuyo y no contenga información privada de terceros."] },
+    ],
+  },
+  {
+    numero: "04", titulo: "Propiedad Intelectual", tag: "IP",
+    bloques: [
+      { t: "p", x: `El nombre, logotipo, textos, diseño y demás elementos propios de <strong>${nombre}</strong> están protegidos por las leyes de propiedad intelectual aplicables. Los videos, artículos, aplicaciones y otros recursos que recomendamos pertenecen a sus respectivos titulares.` },
+      { t: "p", x: "No puedes reproducir, distribuir, modificar ni usar comercialmente nuestros contenidos o marca sin autorización previa y por escrito." },
+    ],
+  },
+  {
+    numero: "05", titulo: "Bienestar y Apoyo Emocional", tag: "BIENESTAR",
+    bloques: [
+      { t: "p", x: "Los primeros auxilios emocionales, recursos y herramientas del sitio son un <strong>primer apoyo</strong> con fines informativos y de acompañamiento. No son un diagnóstico, tratamiento ni sustituyen la atención de profesionales de la salud mental." },
+      { t: "callout", k: "warning", x: "Si estás en crisis, sientes que estás en peligro o piensas en hacerte daño, busca ayuda de inmediato: llama a los servicios de emergencia de tu país o acude a un profesional de salud mental." },
+    ],
+  },
+  {
+    numero: "06", titulo: "Aliados y Enlaces de Terceros", tag: "EXT",
+    bloques: [
+      { t: "p", x: "El sitio incluye información de organizaciones aliadas y enlaces a plataformas externas, como Google Forms, Padlet, Figma, YouTube, Instagram y aplicaciones o artículos recomendados." },
+      { t: "p", x: `<strong>${nombre}</strong> no controla ni se hace responsable del contenido, las políticas de privacidad o las prácticas de esos sitios y organizaciones. Mencionarlos no implica una garantía ni una relación laboral o comercial.` },
+      { t: "callout", k: "info", x: "Al entrar a un enlace externo lo haces bajo tu propia responsabilidad. Te recomendamos leer sus términos y políticas de privacidad." },
+    ],
+  },
+  {
+    numero: "07", titulo: "Limitación de Responsabilidad", tag: "RESP",
+    bloques: [
+      { t: "p", x: `El sitio se ofrece tal como está. <strong>${nombre}</strong> no será responsable por daños derivados del uso o la imposibilidad de uso del sitio, ni de los recursos, contenidos de otras personas o servicios de terceros mencionados en él.` },
+      { t: "ul", x: ["Interrupciones o errores técnicos del sitio.", "Inexactitudes en la información publicada.", "Decisiones que tomes a partir de los recursos y contenidos compartidos.", "Contenido publicado por personas usuarias u organizaciones aliadas."] },
+    ],
+  },
+  {
+    numero: "08", titulo: "Protección de Datos Personales", tag: "DATOS",
+    bloques: [
+      { t: "p", x: `Cuando llenas nuestros formularios o nos escribes, podemos recibir datos como tu nombre o apodo, enlace a redes, correo electrónico y tus respuestas. Los usamos para publicar tu contenido según lo que elijas, mejorar la iniciativa y medir su impacto, conforme a la legislación aplicable y al aviso de privacidad de <strong>${nombre}</strong>.` },
+      { t: "ul", x: ["No venderemos tus datos personales.", "Solo los compartiremos con terceros cuando sea necesario para operar el servicio (por ejemplo, la plataforma de formularios) o por obligación legal.", "Puedes pedir el acceso, rectificación, cancelación u oposición al uso de tus datos (derechos ARCO) escribiendo a <strong>" + correo + "</strong>.", "Si eres menor de edad, te pedimos contar con el permiso de tu madre, padre o tutor para compartir información personal."] },
+    ],
+  },
+  {
+    numero: "09", titulo: "Modificaciones a los Términos", tag: "MOD",
+    bloques: [
+      { t: "p", x: `<strong>${nombre}</strong> puede actualizar estos Términos y Condiciones cuando lo necesite, por cambios en la ley o en el funcionamiento del sitio. Las modificaciones entran en vigor al publicarse aquí, y seguir usando el sitio implica aceptarlas.` },
+    ],
+  },
+  {
+    numero: "10", titulo: "Legislación Aplicable", tag: "LEY",
+    bloques: [
+      { t: "p", x: `Estos términos se rigen por las leyes de los <strong>Estados Unidos Mexicanos</strong>. Para cualquier controversia, las partes se someten a los tribunales competentes de <strong>${jurisdiccion}</strong>, renunciando a cualquier otro fuero que pudiera corresponderles.` },
+    ],
+  },
+  {
+    numero: "11", titulo: "Contacto", tag: "CONTACTO", contacto: true,
+    bloques: [
+      { t: "p", x: "Si tienes dudas, comentarios o quieres ejercer tus derechos sobre tus datos, escríbenos:" },
+    ],
+  },
+];
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Términos y Condiciones — {nombre}</title>
+    <meta name="description" content={`Términos y Condiciones de ${nombre} para el uso del sitio, los formularios y los recursos.`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="top-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+      <header class="hero">
+        <div class="hero__glow hero__glow--left" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--right" aria-hidden="true"></div>
+        <div class="hero__inner">
+          <div class="hero__eyebrow">
+            <span class="hero__chip">Documento legal</span>
+            <span class="hero__meta">México</span>
+            <span class="hero__meta">Actualizado: {actualizacion}</span>
+          </div>
+          <div class="hero__content">
+            <div>
+              <p class="hero__pre">Reglas de nuestra comunidad</p>
+              <h1 class="hero__title">Términos y <span>Condiciones</span></h1>
+              <p class="hero__intro">
+                Usar este sitio implica aceptar estos términos. Los escribimos para que este siga
+                siendo un espacio seguro: léelos con calma antes de compartir tu historia,
+                enviar una carta o participar en nuestros formularios.
+              </p>
+            </div>
+            <div class="hero__panel">
+              <div class="hero__panel-item"><span class="hero__panel-label">Proyecto</span><strong>{nombre}</strong></div>
+              <div class="hero__panel-item"><span class="hero__panel-label">Secciones</span><strong>{secciones.length}</strong></div>
+              <div class="hero__panel-item"><span class="hero__panel-label">Alcance</span><strong>América Latina</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero__watermark" aria-hidden="true">T&amp;C</div>
+      </header>
+
+      <div class="layout">
+        <div class="toc-wrapper">
+          <aside class="toc">
+            <div class="toc__head">
+              <p class="toc__label">Índice</p>
+              <button class="toc__toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav">
+                <span>Ver secciones</span>
+                <svg class="toc__toggle-icon" id="tocIcon" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+            </div>
+            <nav class="toc__nav" id="tocNav" aria-label="Índice de contenido">
+              {secciones.map((s) => (
+                <a class="toc__link" href={`#seccion-${s.numero}`}>
+                  <span class="toc__num">{s.numero}</span>
+                  <span class="toc__body"><span class="toc__titulo">{s.titulo}</span><span class="toc__tag">{s.tag}</span></span>
+                </a>
+              ))}
+            </nav>
+          </aside>
+        </div>
+
+        <main class="content">
+          <section class="summary-card" aria-label="Resumen del documento">
+            <div class="summary-card__item"><span class="summary-card__label">Documento</span><strong>Términos y Condiciones</strong></div>
+            <div class="summary-card__item"><span class="summary-card__label">Titular</span><strong>{nombre}</strong></div>
+            <div class="summary-card__item"><span class="summary-card__label">Versión</span><strong>1.0</strong></div>
+          </section>
+
+          {secciones.map((s) => (
+            <section id={`seccion-${s.numero}`} class="section">
+              <div class="section__header">
+                <span class="section__num">{s.numero}</span>
+                <h2 class="section__title">{s.titulo}</h2>
+                <span class="section__tag">{s.tag}</span>
+              </div>
+              <div class="section__body">
+                {s.bloques.map((b) =>
+                  b.t === "p" ? <p set:html={b.x} /> :
+                  b.t === "ul" ? <ul>{b.x.map((i) => <li set:html={i} />)}</ul> :
+                  <div class={`callout callout--${b.k}`} set:html={b.x} />
+                )}
+                {s.contacto && (
+                  <div class="contact-grid">
+                    <div class="contact-card">
+                      <span class="contact-card__label">Correo electrónico</span>
+                      <a href={`mailto:${correo}`} class="contact-card__value">{correo}</a>
+                    </div>
+                    <div class="contact-card">
+                      <span class="contact-card__label">Instagram</span>
+                      <a href={instagram} target="_blank" rel="noopener noreferrer" class="contact-card__value">{instagramUser}</a>
+                    </div>
+                    <div class="contact-card">
+                      <span class="contact-card__label">Comunidad</span>
+                      <a href="/#escucha" class="contact-card__value">Queremos escucharte</a>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          ))}
+
+          <footer class="footer">
+            <span>{nombre}</span><span class="footer__sep">/</span>
+            <span>Términos y Condiciones</span><span class="footer__sep">/</span>
+            <span>{actualizacion}</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <script is:inline>
+      const toggle = document.getElementById('tocToggle');
+      const nav = document.getElementById('tocNav');
+      const icon = document.getElementById('tocIcon');
+      const sections = document.querySelectorAll('.section');
+      const links = document.querySelectorAll('.toc__link');
+      const progress = document.getElementById('readingProgress');
+
+      const closeToc = () => {
+        nav.classList.remove('open');
+        icon.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        icon.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      links.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth >= 960) return;
+          const target = document.querySelector(link.getAttribute('href'));
+          if (!target) return;
+          e.preventDefault();
+          closeToc();
+          setTimeout(() => {
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 24, behavior: 'smooth' });
+            history.replaceState(null, '', link.getAttribute('href'));
+          }, 220);
+        });
+      });
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.classList.remove('active'));
+          document.querySelector(`.toc__link[href="#${entry.target.id}"]`)?.classList.add('active');
+        });
+      }, { threshold: 0.28, rootMargin: '-12% 0px -55% 0px' });
+      sections.forEach((s) => obs.observe(s));
+
+      const updateProgress = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (h > 0 ? Math.min(window.scrollY / h, 1) * 100 : 0) + '%';
+      };
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --navy: #34508f;
+    --navy-deep: #2f3b66;
+    --blue: #4f7bc0;
+    --sky: #9bbfe8;
+    --pink: #f0a8bf;
+    --gold: #d9a22c;
+    --paper: #eef4fc;
+    --white: #ffffff;
+    --heading: #26345f;
+    --text: #44588a;
+    --text-soft: #6b7cab;
+    --blue-soft: rgba(79, 123, 192, 0.1);
+    --gold-soft: rgba(217, 162, 44, 0.14);
+    --shadow: 0 18px 48px rgba(47, 59, 102, 0.1);
+    --ff-title: 'Quicksand', sans-serif;
+    --ff-body: 'Nunito', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--paper); color: var(--text); font-family: var(--ff-body); font-size: 16px; line-height: 1.7; }
+  body { overflow-x: clip; }
+  .page-shell { min-height: 100vh; background: linear-gradient(180deg, #f6faff 0%, #dfeafa 100%); }
+
+  .top-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; background: rgba(255,255,255,0.5); }
+  .top-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--blue), var(--pink), var(--gold)); transition: width 0.08s linear; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: clamp(4rem, 7vw, 6rem) 1.5rem 3.5rem; background: linear-gradient(160deg, #e4eefc 0%, #d4e4f8 55%, #f7ecd0 130%); border-bottom: 1px solid rgba(255,255,255,0.6); }
+  .hero__glow { position: absolute; width: 26rem; height: 26rem; border-radius: 50%; filter: blur(70px); opacity: 0.45; pointer-events: none; }
+  .hero__glow--left { top: -10rem; left: -8rem; background: rgba(155, 191, 232, 0.7); }
+  .hero__glow--right { right: -10rem; bottom: -14rem; background: rgba(240, 210, 122, 0.55); }
+  .hero__inner { position: relative; z-index: 2; width: min(100%, 1160px); margin: 0 auto; }
+  .hero__eyebrow { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-bottom: 1.5rem; }
+  .hero__chip, .hero__meta { display: inline-flex; align-items: center; min-height: 32px; padding: 0.35rem 0.9rem; border-radius: 999px; font-family: var(--ff-title); font-size: 0.8rem; font-weight: 700; }
+  .hero__chip { background: var(--navy); color: var(--white); }
+  .hero__meta { color: var(--text); background: rgba(255,255,255,0.65); border: 1px solid rgba(79,123,192,0.15); }
+  .hero__content { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2rem; align-items: end; }
+  .hero__pre { margin-bottom: 0.6rem; color: var(--blue); font-family: var(--ff-title); font-weight: 700; }
+  .hero__title { color: var(--heading); font-family: var(--ff-title); font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1; letter-spacing: -0.02em; }
+  .hero__title span { color: var(--blue); }
+  .hero__intro { width: min(100%, 620px); margin-top: 1rem; padding-left: 1rem; border-left: 3px solid var(--gold); font-size: 1.02rem; line-height: 1.8; }
+  .hero__panel { display: grid; gap: 0.9rem; padding: 1.15rem; border-radius: 20px; background: rgba(255,255,255,0.75); border: 1px solid rgba(79,123,192,0.14); box-shadow: var(--shadow); }
+  .hero__panel-item { display: flex; flex-direction: column; gap: 0.15rem; }
+  .hero__panel-label, .summary-card__label, .contact-card__label { color: var(--text-soft); font-size: 0.78rem; font-weight: 700; }
+  .hero__panel-item strong, .summary-card strong { color: var(--heading); font-weight: 700; }
+  .hero__watermark { position: absolute; right: 0.5rem; bottom: -1rem; color: transparent; font-family: var(--ff-title); font-weight: 700; font-size: clamp(7rem, 18vw, 15rem); line-height: 1; -webkit-text-stroke: 1px rgba(79,123,192,0.16); pointer-events: none; user-select: none; }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 2rem; width: min(100%, 1160px); margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  .toc-wrapper { position: sticky; top: 1.5rem; align-self: start; }
+  .toc { padding: 1.1rem; border-radius: 22px; background: rgba(255,255,255,0.8); border: 1px solid rgba(79,123,192,0.12); box-shadow: var(--shadow); }
+  .toc__head { display: flex; flex-direction: column; gap: 0.75rem; }
+  .toc__label { color: var(--blue); font-family: var(--ff-title); font-weight: 700; }
+  .toc__toggle { display: none; align-items: center; justify-content: space-between; width: 100%; padding: 0.8rem 0.95rem; border: 1px solid rgba(79,123,192,0.2); border-radius: 12px; background: #fff; color: var(--heading); font-family: var(--ff-title); font-weight: 700; cursor: pointer; }
+  .toc__toggle-icon { width: 16px; height: 16px; color: var(--blue); transition: transform 0.25s ease; }
+  .toc__toggle-icon.open { transform: rotate(180deg); }
+  .toc__nav { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.3rem; }
+  .toc__link { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 0.85rem; border-radius: 14px; text-decoration: none; border: 1px solid transparent; transition: background 0.2s, transform 0.2s; }
+  .toc__link:hover, .toc__link.active { background: var(--blue-soft); border-color: rgba(79,123,192,0.18); transform: translateX(2px); }
+  .toc__link:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  .toc__num { min-width: 1.8rem; color: var(--blue); font-family: var(--ff-title); font-weight: 700; font-size: 0.8rem; line-height: 1.7; }
+  .toc__body { display: flex; flex-direction: column; }
+  .toc__titulo { color: var(--heading); font-size: 0.9rem; line-height: 1.3; font-weight: 600; }
+  .toc__tag { color: var(--text-soft); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; }
+
+  .content { min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+  .summary-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 1rem 1.15rem; border-radius: 20px; background: rgba(255,255,255,0.8); border: 1px solid rgba(79,123,192,0.12); box-shadow: var(--shadow); }
+  .summary-card__item { display: flex; flex-direction: column; gap: 0.15rem; }
+
+  /* Secciones */
+  .section { position: relative; scroll-margin-top: 5rem; overflow: hidden; border-radius: 22px; border: 1px solid rgba(79,123,192,0.12); background: rgba(255,255,255,0.88); box-shadow: var(--shadow); }
+  .section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--blue), var(--pink), var(--gold)); }
+  .section__header { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem 0.9rem; border-bottom: 1px solid rgba(79,123,192,0.1); }
+  .section__num { display: inline-flex; align-items: center; justify-content: center; min-width: 2.3rem; min-height: 2.3rem; padding: 0 0.6rem; border-radius: 999px; background: var(--blue-soft); color: var(--navy); font-family: var(--ff-title); font-weight: 700; font-size: 0.85rem; }
+  .section__title { flex: 1; color: var(--heading); font-family: var(--ff-title); font-size: 1.4rem; line-height: 1.15; }
+  .section__tag { padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--gold-soft); color: #7a5a14; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; }
+  .section__body { display: flex; flex-direction: column; gap: 1rem; padding: 1.4rem 1.2rem 1.5rem; }
+  .section__body p, .section__body li { font-size: 0.98rem; line-height: 1.85; }
+  .section__body strong { color: var(--heading); font-weight: 700; }
+  .section__body ul { display: flex; flex-direction: column; gap: 0.5rem; padding-left: 1rem; border-left: 2px solid rgba(155,191,232,0.6); list-style: none; }
+  .section__body li { position: relative; padding-left: 0.8rem; }
+  .section__body li::before { content: ''; position: absolute; top: 0.8rem; left: 0; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--gold); }
+
+  .callout { padding: 1rem 1.05rem; border-radius: 14px; font-size: 0.93rem; line-height: 1.75; }
+  .callout--info { color: var(--navy-deep); background: rgba(79,123,192,0.09); border: 1px solid rgba(79,123,192,0.2); }
+  .callout--warning { color: #6b4d10; background: var(--gold-soft); border: 1px solid rgba(217,162,44,0.35); }
+
+  .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .contact-card { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.15rem; border-radius: 18px; background: #fff; border: 1px solid rgba(79,123,192,0.14); transition: transform 0.2s, box-shadow 0.2s; }
+  .contact-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(52,80,143,0.12); }
+  .contact-card__value { color: var(--navy); font-weight: 700; text-decoration: none; word-break: break-word; }
+  a.contact-card__value:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+  .footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; padding: 1rem 0 0.25rem; color: var(--text-soft); font-size: 0.85rem; font-weight: 600; }
+  .footer__sep { color: rgba(79,123,192,0.4); }
+
+  @media (max-width: 960px) {
+    .hero__content, .layout { grid-template-columns: 1fr; }
+    .layout { gap: 1.25rem; }
+    .toc-wrapper { position: static; }
+    .toc__toggle { display: flex; }
+    .toc__nav { max-height: 0; overflow: hidden; margin-top: 0; transition: max-height 0.3s ease, margin-top 0.2s ease; }
+    .toc__nav.open { max-height: 900px; margin-top: 0.8rem; }
+  }
+  @media (max-width: 720px) { .summary-card, .contact-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .hero { padding: 3.4rem 1rem 2.5rem; }
+    .hero__watermark, .section__tag { display: none; }
+    .layout { padding: 1.2rem 1rem 3rem; }
+    .section__header { padding: 0.95rem 1rem; }
+    .section__title { font-size: 1.15rem; }
+    .section__body { padding: 1.15rem 1rem 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .toc__link, .contact-card, .toc__toggle-icon, .top-progress span { transition: none; }
+  }
+</style>

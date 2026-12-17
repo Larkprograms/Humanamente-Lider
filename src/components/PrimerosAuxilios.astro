@@ -1,0 +1,766 @@
+---
+// src/components/PrimerosAuxilios.astro
+//
+// USO
+//   En /herramientas (como ya lo tienes):   <PrimerosAuxilios />
+//   En el index, con marco y título propios: <PrimerosAuxilios marco titulo="Primeros auxilios emocionales" verMasHref="/herramientas#primeros-auxilios" />
+//
+// PROPS (todas opcionales)
+//   marco        true = se ve como tarjeta independiente (fondo, borde y sombra)
+//   etiqueta     texto pequeño en pastilla sobre el título, ej. "Primeros auxilios" (opcional)
+//   titulo       título de la sección (solo si lo pasas). La última palabra sale resaltada en azul.
+//   verMasHref   si lo pasas, aparece un botón "Ver todas las herramientas"
+//
+// COLORES
+//   Usa las variables de tu sitio (--navy, --purple, --sky, --white, --noche) si existen.
+//   Si no existen (otra página, otro proyecto), usa los colores de respaldo de abajo.
+//
+// Para cambiar, agregar o quitar una emoción o su contenido: edita la lista `emociones`.
+//
+// Cada emoción tiene:
+//   kit       nombre del kit (con su emoji)
+//   recuerda  frase de "Recuerda" (opcional)
+//   bloques   uno o más bloques, de tipo:
+//             "checklist"  casillas que la persona puede marcar
+//             "lista"      lista con viñetas (preguntas, frases para completar…)
+//             "opciones"   enlaces a otras secciones o a redes
+//   frase     frase final
+// Tipos: le dicen al editor qué forma tiene cada bloque.
+interface Props {
+  marco?: boolean;
+  etiqueta?: string;
+  titulo?: string;
+  verMasHref?: string;
+}
+const { marco = false, etiqueta, titulo, verMasHref } = Astro.props;
+
+// Separa la última palabra del título para resaltarla
+const palabras = (titulo ?? "").trim().split(" ");
+const tituloResaltado = palabras.length > 1 ? palabras.pop() : undefined;
+const tituloInicio = palabras.join(" ");
+
+type Opcion = { emoji: string; texto: string; href: string; externo?: boolean };
+type Bloque =
+  | { tipo: "checklist"; titulo: string; items: string[]; textos?: string[] }
+  | { tipo: "lista"; titulo: string; items: string[]; textos?: string[] }
+  | { tipo: "opciones"; titulo: string; items: Opcion[]; textos?: string[] };
+type Emocion = {
+  id: string;
+  emoji: string;
+  titulo: string;
+  kit: string;
+  recuerda?: string;
+  bloques: Bloque[];
+  frase: string;
+  ayuda?: boolean;
+};
+
+const emociones: Emocion[] = [
+  {
+    id: "insuficiente",
+    emoji: "🫂",
+    titulo: "Me siento insuficiente",
+    kit: "💙 Cápsula de Confianza",
+    recuerda: "Tu valor no depende de tus resultados ni de tu productividad.",
+    bloques: [
+      {
+        tipo: "checklist",
+        titulo: "Haz esto ahora",
+        items: [
+          "Piensa en una dificultad que hayas superado.",
+          "Escribe tres cosas de las que te sientas orgulloso.",
+          "Lee la Historia Real de otro fellow.",
+        ],
+      },
+    ],
+    frase: "No eres lo que logras, eres lo que superas",
+  },
+  {
+    id: "comparando",
+    emoji: "🌧️",
+    titulo: "Me estoy comparando con otros",
+    kit: "💊 Antídoto para la Comparación",
+    recuerda:
+      "Estás comparando tu realidad completa con los mejores momentos de alguien más.",
+    bloques: [
+      {
+        tipo: "lista",
+        titulo: "Ejercicio",
+        textos: [
+          "Reflexiona y trata de ver el panorama completo.",
+          "Veamos las cosas en retrospectiva completando estas frases con algo que tu yo de hace un año no había logrado, hecho o considerado.",
+        ],
+        items: ["Hace un año yo…", "Hoy yo…"],
+      },
+    ],
+    frase: "Tu camino no necesita parecerse al de nadie más",
+  },
+  {
+    id: "rechazo",
+    emoji: "😔",
+    titulo: "Acabo de recibir un rechazo",
+    kit: "💊 Kit de Recuperación",
+    recuerda: "Un rechazo no define tu potencial.",
+    bloques: [
+      {
+        tipo: "lista",
+        titulo: "Reflexiona",
+        items: ["¿Qué aprendí?", "¿Qué puedo mejorar?", "¿Qué hice bien?"],
+      },
+    ],
+    frase: "Las oportunidades terminan. Tu potencial no",
+  },
+  {
+    id: "agotado",
+    emoji: "🙇",
+    titulo: "Estoy agotado",
+    kit: "💊 Dosis de Descanso",
+    recuerda:
+      "No puedes dar lo mejor de ti si estás funcionando en modo supervivencia.",
+    bloques: [
+      {
+        tipo: "checklist",
+        titulo: "Haz dos o más de estas cosas",
+        items: [
+          "Toma agua.",
+          "Sal a caminar.",
+          "Escucha música.",
+          "Duerme 20 minutos.",
+          "Habla con alguien.",
+        ],
+      },
+    ],
+    frase: "Descansar también es avanzar",
+  },
+  {
+    id: "futuro",
+    emoji: "😰",
+    titulo: "No sé qué hacer con mi futuro",
+    kit: "💊 Brújula Interna",
+    recuerda: "No necesitas tener todas las respuestas hoy.",
+    bloques: [
+      {
+        tipo: "lista",
+        titulo: "Responde",
+        items: [
+          "¿Qué disfruto aprender?",
+          "¿Qué problema me gustaría resolver?",
+          "¿Cuáles son mis principales habilidades?",
+          "¿Qué actividades me hacen perder la noción del tiempo?",
+        ],
+      },
+    ],
+    frase: "La claridad aparece mientras avanzas, no cuando inicias el camino",
+  },
+  {
+    id: "apoyo",
+    emoji: "🤝",
+    titulo: "Necesito apoyo",
+    kit: "💊 Red de apoyo",
+    bloques: [
+      {
+        tipo: "opciones",
+        titulo: "Opciones",
+        items: [
+          // Si usas este componente en el index, estos enlaces apuntan a /herramientas
+          { emoji: "📨", texto: "Lee una carta de ánimo.", href: "/herramientas#cartas" },
+          { emoji: "📖", texto: "Explora historias reales.", href: "/herramientas#historias" },
+          { emoji: "🎉", texto: "Comparte un logro invisible.", href: "/herramientas#logros" },
+          {
+            emoji: "📚",
+            texto: "Encuentra uno o más recursos en base a tu situación.",
+            href: "/herramientas#recursos",
+          },
+          {
+            emoji: "🫂",
+            texto:
+              "Contáctanos en nuestras redes sociales si necesitas hablar o compartir algo, estamos para escucharte y animarte.",
+            href: "https://www.instagram.com/humanamente__lider/",
+            externo: true,
+          },
+        ],
+      },
+    ],
+    frase: "Pedir ayuda también es una forma de demostrar liderazgo",
+    ayuda: true,
+  },
+];
+---
+
+<div class:list={["pa-seccion", { "pa-seccion--fondo": marco }]}>
+<div class:list={["botiquin", { "botiquin--marco": marco }]}>
+  {etiqueta && <span class="pa-etiqueta">{etiqueta}</span>}
+  {titulo && (
+    <h2 class="botiquin__titulo">
+      {tituloInicio}{tituloResaltado && <> <span>{tituloResaltado}</span></>}
+    </h2>
+  )}
+
+  <p class="lead">
+    Porque a veces no necesitamos todas las respuestas, solo una pequeña ayuda
+    para dar el siguiente paso.
+  </p>
+  <p class="selecciona">Selecciona cómo te sientes hoy ✨</p>
+
+  <!-- TARJETAS -->
+  <ul class="emociones">
+    {emociones.map((e) => (
+      <li>
+        <button
+          type="button"
+          class="emocion"
+          id={`emocion-${e.id}`}
+          data-emocion={e.id}
+          aria-haspopup="dialog"
+        >
+          <span class="emoji" aria-hidden="true">{e.emoji}</span>
+          <span class="nombre">{e.titulo}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <!-- VENTANAS EMERGENTES: una por emoción -->
+  {emociones.map((e) => (
+    <dialog
+      class="respuesta"
+      id={`respuesta-${e.id}`}
+      aria-labelledby={`titulo-${e.id}`}
+    >
+      <div class="respuesta-barra">
+        <h3 id={`titulo-${e.id}`}>{e.emoji} {e.titulo}</h3>
+        <form method="dialog">
+          <button class="cerrar" aria-label={`Cerrar ${e.titulo}`}>Cerrar</button>
+        </form>
+      </div>
+
+      <div class="respuesta-cuerpo">
+      <p class="kit">{e.kit}</p>
+
+      {e.recuerda && (
+        <div class="recuerda">
+          <strong>Recuerda</strong>
+          <p>{e.recuerda}</p>
+        </div>
+      )}
+
+      {e.bloques.map((b) => (
+        <div class="bloque">
+          <h4>{b.titulo}</h4>
+
+          {b.textos && b.textos.map((t) => <p class="texto">{t}</p>)}
+
+          {b.tipo === "checklist" && (
+            <ul class="checklist">
+              {b.items.map((item) => (
+                <li>
+                  <label>
+                    <input type="checkbox" />
+                    <span>{item}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {b.tipo === "lista" && (
+            <ul class="lista">
+              {b.items.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+
+          {b.tipo === "opciones" && (
+            <ul class="opciones">
+              {b.items.map((o) => (
+                <li>
+                  <a
+                    href={o.href}
+                    target={o.externo ? "_blank" : undefined}
+                    rel={o.externo ? "noopener noreferrer" : undefined}
+                  >
+                    <span aria-hidden="true">{o.emoji}</span>
+                    <span>{o.texto}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+
+      {e.ayuda && (
+        <p class="ayuda">
+          Si sientes que estás en peligro o piensas en hacerte daño, busca ayuda
+          de inmediato: llama a los servicios de emergencia de tu país o acude a
+          un profesional de salud mental.
+        </p>
+      )}
+
+      <blockquote class="frase">“{e.frase}”</blockquote>
+      </div>
+    </dialog>
+  ))}
+
+  <!-- Siempre visible -->
+  <p class="crisis">
+    Esta sección es un primer apoyo y no reemplaza la atención profesional. Si
+    estás en crisis, llama a los servicios de emergencia de tu país o acude a un
+    profesional de salud mental.
+  </p>
+
+  {verMasHref && (
+    <a class="ver-mas" href={verMasHref}>Ver todas las herramientas →</a>
+  )}
+</div>
+</div>
+
+<noscript>
+  <style>
+    .respuesta { display: block !important; position: static; width: 100%; max-height: none; margin: 1rem 0; }
+    .cerrar { display: none !important; }
+  </style>
+</noscript>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".botiquin").forEach((root) => {
+    const botones = Array.from(root.querySelectorAll<HTMLButtonElement>(".emocion"));
+    const dialogos = Array.from(root.querySelectorAll<HTMLDialogElement>("dialog.respuesta"));
+
+    // Abrir: cada tarjeta abre su ventana
+    botones.forEach((b) => {
+      b.addEventListener("click", () => {
+        const d = root.querySelector<HTMLDialogElement>(`#respuesta-${b.dataset.emocion}`);
+        d?.showModal();
+      });
+    });
+
+    dialogos.forEach((d) => {
+      // Cerrar al tocar fuera de la ventana (en el fondo oscuro)
+      d.addEventListener("click", (e) => {
+        if (e.target === d) d.close();
+      });
+
+      // Al cerrar, el foco vuelve a la tarjeta que la abrió
+      d.addEventListener("close", () => {
+        const id = d.id.replace("respuesta-", "");
+        root.querySelector<HTMLElement>(`#emocion-${id}`)?.focus({ preventScroll: true });
+      });
+
+      // Los enlaces a otras secciones de la misma página cierran la ventana antes de llevarte allá
+      d.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", () => d.close());
+      });
+    });
+  });
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;600;700&display=swap');
+
+  /* ── Colores: usa los de tu sitio y, si no existen, estos de respaldo ── */
+  .botiquin {
+    --pa-navy: var(--navy, #3f4e8c);
+    --pa-purple: var(--purple, #7a5f9e);
+    --pa-sky: var(--sky, #8fb4de);
+    --pa-white: var(--white, #ffffff);
+    --pa-noche: var(--noche, #2b3563);
+    --pa-titulos: var(--font-titulos, 'Quicksand', system-ui, sans-serif);
+
+    font-family: var(--font-body, 'Nunito', system-ui, sans-serif);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .botiquin *, .botiquin *::before, .botiquin *::after { box-sizing: border-box; }
+
+  /* ── Con `marco`: sección con fondo lavanda propio (estilo "Nuestros aliados").
+        Cubre todo el ancho y no deja ver el fondo de la página ── */
+  .pa-seccion--fondo {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+  }
+  .pa-seccion--fondo::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    background: linear-gradient(180deg, #e4eefc 0%, #d4e4f8 50%, #e6f0fb 100%);
+  }
+
+  .botiquin--marco {
+    --pa-navy: #34508f;
+    --pa-purple: #4f7bc0;
+    --pa-sky: #9bbfe8;
+    --pa-noche: #26345f;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+  .botiquin--marco .lead { color: #46609a; }
+  .botiquin--marco .selecciona { background: rgba(255, 255, 255, 0.6); }
+  .botiquin--marco .emocion {
+    background: #fff;
+    border-color: rgba(79, 123, 192, 0.16);
+    box-shadow: 0 12px 28px -18px rgba(52, 80, 143, 0.45);
+  }
+  .botiquin--marco .emocion:hover { background: #eef5fe; }
+  .botiquin--marco .crisis { color: #5f74a3; }
+  .botiquin--marco .ver-mas { background: #fff; }
+  .botiquin--marco .ver-mas:hover,
+  .botiquin--marco .ver-mas:focus-visible { background: #34508f; }
+
+  .pa-etiqueta {
+    align-self: flex-start;
+    padding: 0.3rem 0.9rem;
+    font-family: var(--pa-titulos);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pa-navy);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(79, 123, 192, 0.25);
+    border-radius: 999px;
+  }
+  .botiquin__titulo {
+    font-family: var(--pa-titulos);
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    color: var(--pa-navy);
+  }
+  .botiquin__titulo span { color: #4f86d0; }
+  .ver-mas {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+    padding: 0.6rem 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--pa-navy);
+    background: rgba(106, 140, 194, 0.2);
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .ver-mas:hover,
+  .ver-mas:focus-visible {
+    background: rgba(63, 78, 140, 0.92);
+    color: #f0c04f;
+  }
+  .ver-mas:focus-visible { outline: 3px solid var(--pa-sky); outline-offset: 3px; }
+
+  .lead {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #44588a;
+  }
+  .selecciona {
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.7rem;
+    font-weight: 600;
+    color: var(--pa-navy);
+    background: rgba(106, 140, 194, 0.15);
+  }
+
+  /* Tarjetas de emociones */
+  .emociones {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  @media (min-width: 36rem) {
+    .emociones { grid-template-columns: repeat(2, 1fr); }
+  }
+  .emocion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 1.1rem;
+    font: inherit;
+    text-align: left;
+    color: var(--pa-noche);
+    background: color-mix(in srgb, var(--pa-purple) 9%, var(--pa-white));
+    border: 2px solid color-mix(in srgb, var(--pa-purple) 14%, var(--pa-white));
+    border-radius: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -14px color-mix(in srgb, var(--pa-purple) 60%, transparent);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .emocion:hover {
+    background: color-mix(in srgb, var(--pa-purple) 16%, var(--pa-white));
+    transform: translateY(-2px);
+  }
+  .emocion:focus-visible {
+    outline: 3px solid var(--pa-sky);
+    outline-offset: 3px;
+  }
+  .emoji {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .nombre {
+    font-size: 1rem;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  /* Ventana emergente */
+  .respuesta {
+    width: min(38rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: min(85vh, 40rem);
+    padding: 0;
+    border: none;
+    border-top: 6px solid var(--pa-purple);
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--pa-purple) 6%, var(--pa-white));
+    color: var(--pa-noche);
+    box-shadow: 0 30px 80px -20px rgba(43, 53, 99, 0.55);
+    overflow: hidden;
+  }
+  .respuesta[open] {
+    display: flex;
+    flex-direction: column;
+    animation: aparecer 0.25s ease-out;
+  }
+  .respuesta::backdrop {
+    background: rgba(43, 53, 99, 0.5);
+    backdrop-filter: blur(3px);
+    animation: velo 0.25s ease-out;
+  }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes velo {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes subir {
+    from { transform: translateY(100%); }
+    to   { transform: none; }
+  }
+  .respuesta-barra {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+    background: color-mix(in srgb, var(--pa-purple) 10%, var(--pa-white));
+  }
+  .respuesta-barra h3 {
+    font-family: var(--pa-titulos);
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--pa-purple);
+  }
+  .respuesta-barra form {
+    margin: 0;
+  }
+  .respuesta-cuerpo {
+    padding: 1.1rem 1.25rem 1.4rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .cerrar {
+    flex-shrink: 0;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pa-navy);
+    background: rgba(106, 140, 194, 0.2);
+    border: none;
+    border-radius: 0.7rem;
+    padding: 0.35rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cerrar:hover,
+  .cerrar:focus-visible {
+    background: rgba(63, 78, 140, 0.92);
+    color: #f0c04f;
+  }
+  .cerrar:focus-visible {
+    outline: 3px solid var(--pa-sky);
+    outline-offset: 2px;
+  }
+
+  /* Celular: la ventana sube desde abajo como una hoja */
+  @media (max-width: 39.99rem) {
+    .respuesta {
+      width: 100%;
+      max-height: 88vh;
+      margin: auto 0 0;
+      border-radius: 1.25rem 1.25rem 0 0;
+    }
+    .respuesta[open] {
+      animation-name: subir;
+    }
+  }
+
+  /* Evita que la página de fondo se mueva mientras la ventana está abierta */
+  :global(body:has(dialog.respuesta[open])) {
+    overflow: hidden;
+  }
+
+  .kit {
+    margin: 0 0 0.9rem;
+    font-weight: 600;
+    color: var(--pa-navy);
+  }
+
+  /* Recuerda */
+  .recuerda {
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    max-width: 62ch;
+    background: var(--pa-white);
+    border-radius: 0.8rem;
+    color: var(--pa-noche);
+  }
+  .recuerda strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--pa-purple);
+  }
+  .recuerda p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Bloques */
+  .bloque {
+    margin-bottom: 1rem;
+    max-width: 62ch;
+  }
+  .bloque h4 {
+    font-family: var(--pa-titulos);
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+    color: var(--pa-navy);
+  }
+  .texto {
+    margin: 0 0 0.5rem;
+    line-height: 1.6;
+    color: #44588a;
+  }
+  .lista {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.6;
+    color: #44588a;
+  }
+  .lista li {
+    margin-bottom: 0.3rem;
+  }
+
+  /* Casillas */
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .checklist li {
+    margin-bottom: 0.4rem;
+  }
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+    color: #44588a;
+    cursor: pointer;
+  }
+  .checklist input {
+    flex-shrink: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    accent-color: var(--pa-purple);
+    cursor: pointer;
+  }
+  .checklist input:checked + span {
+    opacity: 0.6;
+  }
+
+  /* Opciones (enlaces) */
+  .opciones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .opciones a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 0.9rem;
+    line-height: 1.5;
+    text-decoration: none;
+    color: var(--pa-navy);
+    background: rgba(106, 140, 194, 0.15);
+    border-radius: 0.7rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .opciones a:hover,
+  .opciones a:focus-visible {
+    background: rgba(63, 78, 140, 0.92);
+    color: #f0c04f;
+  }
+  .opciones a:focus-visible {
+    outline: 3px solid var(--pa-sky);
+    outline-offset: 2px;
+  }
+
+  /* Aviso de ayuda y frase final */
+  .ayuda {
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.9rem;
+    max-width: 62ch;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--pa-noche);
+    background: rgba(240, 192, 79, 0.22);
+    border-radius: 0.7rem;
+  }
+  .frase {
+    margin: 0.5rem 0 0;
+    padding-left: 1rem;
+    max-width: 62ch;
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--pa-navy);
+    border-left: 3px solid #f0c04f;
+  }
+
+  /* Nota siempre visible */
+  .crisis {
+    margin: 0.25rem 0 0;
+    max-width: 62ch;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #5b6c99;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .emocion, .cerrar, .opciones a, .ver-mas { transition: none; }
+    .emocion:hover { transform: none; }
+    .respuesta[open], .respuesta::backdrop { animation: none; }
+  }
+</style>
