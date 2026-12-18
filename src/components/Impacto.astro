@@ -2,7 +2,16 @@
 /*
   Impacto.astro  ·  src/components/Impacto.astro
   ─────────────────────────────────────────────
+  Las tarjetas salen de una hoja de Google publicada como CSV.
+  La URL vive en la variable IMPACTO_SHEET_URL (Cloudflare → Settings →
+  Runtime variables and secrets; en local, archivo .dev.vars).
+
+  Columnas de la hoja: titulo, descripcion, dato, etiqueta, imagenes, enlace
+  imagenes: "url::texto alternativo; url::texto alternativo"
 */
+import { env } from 'cloudflare:workers';
+
+let errorHoja = '';
 
 // Parser CSV mínimo (soporta comas y saltos de línea dentro de comillas)
 function parseCSV(text: string): string[][] {
@@ -38,10 +47,18 @@ function enlaceSeguro(u: string): string {
 }
 
 async function cargarTarjetas() {
-  const url = import.meta.env.IMPACTO_SHEET_URL;
+  // En Cloudflare la variable viene de "cloudflare:workers"; el respaldo
+  // con import.meta.env sirve para otros entornos de desarrollo.
+  const url =
+    (env as Record<string, string | undefined>).IMPACTO_SHEET_URL ??
+    import.meta.env.IMPACTO_SHEET_URL;
+
   try {
-    const res = await fetch(url);
+    if (!url) throw new Error('Falta la variable IMPACTO_SHEET_URL');
+
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
     const [encabezado, ...filas] = parseCSV(await res.text());
     const clave = encabezado.map((h) => h.trim().toLowerCase());
 
@@ -56,9 +73,9 @@ async function cargarTarjetas() {
           dato: r.dato ?? '',
           etiqueta: r.etiqueta,
           enlace: enlaceSeguro(r.enlace ?? ''),
-            enlaceTexto: (r.enlace ?? '').includes('instagram.com')
-              ? 'Ver publicación en Instagram'
-              : 'Ver más',
+          enlaceTexto: (r.enlace ?? '').includes('instagram.com')
+            ? 'Ver publicación en Instagram'
+            : 'Ver más',
           imagenes: (r.imagenes ?? '')
             .split(';')
             .map((p) => p.trim())
@@ -72,12 +89,16 @@ async function cargarTarjetas() {
       // la tarjeta necesita al menos una imagen (el template usa imagenes[0])
       .filter((t) => t.titulo && t.imagenes.length > 0);
   } catch (e) {
+    errorHoja = String(e);
     console.warn('No se pudo leer la hoja de Impacto:', e);
-    return []; // o aquí podrías devolver tus tarjetas de respaldo
+    return [];
   }
 }
 
 const tarjetas = await cargarTarjetas();
+
+// Para diagnosticar sin exponer nada al público: abre /Nosotros?debug=1
+const mostrarDebug = Astro.url.searchParams.get('debug') === '1';
 ---
 
 <section class="impacto" id="impacto" aria-labelledby="impacto-titulo">
@@ -92,6 +113,16 @@ const tarjetas = await cargarTarjetas();
         Esto es lo que hemos vivido hasta ahora.
       </p>
     </header>
+
+    {tarjetas.length === 0 && (
+      <p class="impacto__vacio">Pronto compartiremos aquí más historias de la comunidad.</p>
+    )}
+
+    {mostrarDebug && (
+      <p class="impacto__debug">
+        Debug: {errorHoja || `sin error · tarjetas cargadas: ${tarjetas.length}`}
+      </p>
+    )}
 
     <ul class="impacto__lista">
       {tarjetas.map((t, i) => (
@@ -220,6 +251,29 @@ const tarjetas = await cargarTarjetas();
     text-shadow: 0 1px 10px rgba(27, 35, 71, 0.35);
   }
 
+  /* mensajes cuando no hay tarjetas / depuración */
+  .impacto__vacio {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    margin: 0;
+    max-width: 520px;
+  }
+  .impacto__debug {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #fff;
+    background: rgba(27, 35, 71, 0.55);
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    margin: 1rem 0 0;
+    overflow-wrap: anywhere;
+  }
+
   /* cuadrícula: se adapta sola, aunque agregues más tarjetas */
   .impacto__lista {
     list-style: none;
@@ -245,7 +299,7 @@ const tarjetas = await cargarTarjetas();
   .impacto__item--3 .icard { border-top-color: var(--i-purple); }
 
   .icard__media {
-    aspect-ratio: 4 / 5;      /* antes 4 / 3 */
+    aspect-ratio: 4 / 5;
     background: #E8EEF8;
     overflow: hidden;
   }
@@ -253,7 +307,7 @@ const tarjetas = await cargarTarjetas();
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;      /* antes cover */
+    object-fit: contain;
   }
 
   /* miniaturas */
@@ -333,36 +387,36 @@ const tarjetas = await cargarTarjetas();
   }
 
   .icard__enlace {
-  align-self: flex-start;
-  margin-top: 0.7rem;
-  padding: 0.5rem 1rem;
-  font-family: 'Epilogue', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--i-navy);
-  text-decoration: none;
-  border: 2px solid rgba(106, 140, 194, 0.4);
-  border-radius: 999px;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-.icard__enlace:hover,
-.icard__enlace:focus-visible {
-  background: var(--i-navy);
-  color: #fff;
-  border-color: var(--i-navy);
-}
-.icard__enlace:focus-visible {
-  outline: 3px solid var(--i-gold);
-  outline-offset: 2px;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
+    align-self: flex-start;
+    margin-top: 0.7rem;
+    padding: 0.5rem 1rem;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--i-navy);
+    text-decoration: none;
+    border: 2px solid rgba(106, 140, 194, 0.4);
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .icard__enlace:hover,
+  .icard__enlace:focus-visible {
+    background: var(--i-navy);
+    color: #fff;
+    border-color: var(--i-navy);
+  }
+  .icard__enlace:focus-visible {
+    outline: 3px solid var(--i-gold);
+    outline-offset: 2px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 
   /* ola de transición hacia la siguiente sección */
   .impacto__ola {
