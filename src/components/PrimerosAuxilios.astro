@@ -2,8 +2,8 @@
 // src/components/PrimerosAuxilios.astro
 //
 // USO
-//   En /herramientas (como ya lo tienes):   <PrimerosAuxilios />
-//   En el index, con marco y título propios: <PrimerosAuxilios marco titulo="Primeros auxilios emocionales" verMasHref="/herramientas#primeros-auxilios" />
+//   En /Herramientas (como ya lo tienes):   <PrimerosAuxilios />
+//   En el index, con marco y título propios: <PrimerosAuxilios marco titulo="Primeros auxilios emocionales" verMasHref="/Herramientas/#primeros-auxilios" />
 //
 // PROPS (todas opcionales)
 //   marco        true = se ve como tarjeta independiente (fondo, borde y sombra)
@@ -14,6 +14,10 @@
 // COLORES
 //   Usa las variables de tu sitio (--navy, --purple, --sky, --white, --noche) si existen.
 //   Si no existen (otra página, otro proyecto), usa los colores de respaldo de abajo.
+//
+// ENLACES INTERNOS
+//   Las páginas se llaman /Herramientas/ (con H mayúscula y barra final).
+//   Cloudflare distingue mayúsculas, así que escribe las rutas exactamente así.
 //
 // Para cambiar, agregar o quitar una emoción o su contenido: edita la lista `emociones`.
 //
@@ -162,14 +166,14 @@ const emociones: Emocion[] = [
         tipo: "opciones",
         titulo: "Opciones",
         items: [
-          // Si usas este componente en el index, estos enlaces apuntan a /herramientas
-          { emoji: "📨", texto: "Lee una carta de ánimo.", href: "/herramientas#cartas" },
-          { emoji: "📖", texto: "Explora historias reales.", href: "/herramientas#historias" },
-          { emoji: "🎉", texto: "Comparte un logro invisible.", href: "/herramientas#logros" },
+          // Rutas exactas de las páginas: /Herramientas/ (mayúscula y barra final)
+          { emoji: "📨", texto: "Lee una carta de ánimo.", href: "/Herramientas/#cartas" },
+          { emoji: "📖", texto: "Explora historias reales.", href: "/Herramientas/#historias" },
+          { emoji: "🎉", texto: "Comparte un logro invisible.", href: "/Herramientas/#logros" },
           {
             emoji: "📚",
             texto: "Encuentra uno o más recursos en base a tu situación.",
-            href: "/herramientas#recursos",
+            href: "/Herramientas/#recursos",
           },
           {
             emoji: "🫂",
@@ -346,9 +350,24 @@ const emociones: Emocion[] = [
         root.querySelector<HTMLElement>(`#emocion-${id}`)?.focus({ preventScroll: true });
       });
 
-      // Los enlaces a otras secciones de la misma página cierran la ventana antes de llevarte allá
-      d.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", () => d.close());
+      // Enlaces con # (por ejemplo /Herramientas/#cartas):
+      //  - si apuntan a la página donde ya estás, cierra la ventana y baja a la sección
+      //  - si apuntan a otra página, navega normal (la ventana se descarta sola)
+      d.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) => {
+        a.addEventListener("click", (ev) => {
+          const url = new URL(a.href, location.href);
+          if (url.origin !== location.origin) return;
+
+          const limpia = (p: string) => p.toLowerCase().replace(/\/+$/, "");
+          if (limpia(url.pathname) !== limpia(location.pathname)) return;
+
+          ev.preventDefault();
+          d.close();
+          document
+            .getElementById(decodeURIComponent(url.hash.slice(1)))
+            ?.scrollIntoView({ behavior: "smooth" });
+          history.pushState(null, "", url.hash);
+        });
       });
     });
   });
