@@ -106,4 +106,26 @@ export const datos: Aliado[] = [
       { tipo: "web", texto: "beacons.ai/econstars", url: "https://beacons.ai/econstars" },
     ],
   },
+  {
+    id: 7,
+    nombre: "Prácticamente",
+    imagen: "/Imagenes/Aliados/Practicamente.jpeg",
+    categorias: ["STEAM", "Igualdad de género", "Educación comunitaria"],
+    ubicacion: "Hidalgo, Puebla, Monterrey y Coahuila, México",
+    pais: "México",
+    apoyan: "Infancias y niñas de comunidades rurales.",
+    ofrecen:
+      "Talleres STEAM (Ciencia, Tecnología, Ingeniería, Arte y Matemáticas), actividades creativas, experiencias prácticas y campañas de concientización sobre fechas importantes, igualdad de género y derechos de las infancias.",
+    historia: [
+      "Prácticamente es una iniciativa juvenil que forma parte del Club de Juventudes Latentes y del programa Semillas Digitales y Comunitarias, una estrategia impulsada con el apoyo de la Unión Europea y ejecutada por Tejiendo Redes Infancia en América Latina y el Caribe mediante niñas poderosas. Está integrada por jóvenes comprometidas con acercar oportunidades de aprendizaje a las infancias de comunidades rurales, especialmente a las niñas.",
+      "Nacimos de la inquietud de acercar la educación y la tecnología a comunidades donde las oportunidades de aprendizaje pueden ser limitadas. Comenzamos con la convicción de que el lugar donde nace una niña o un niño no debe determinar hasta dónde puede llegar, y que todas las infancias merecen descubrir sus capacidades y construir sus propios sueños. Hemos aprendido que el conocimiento puede transformar perspectivas, que despertar la curiosidad es el primer paso para descubrir nuevas posibilidades y que el cambio también se construye desde las comunidades. Sobre todo, hemos comprendido que no necesitamos esperar a ser adultos para generar un impacto: podemos comenzar desde donde estamos, con lo que tenemos y junto a otras personas.",
+    ],
+    enlaces: [
+      {
+        tipo: "instagram",
+        texto: "@practicamente.ps",
+        url: "https://instagram.com",
+      },
+    ]
+  },
 ];
