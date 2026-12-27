@@ -6,8 +6,8 @@ const FECHA_GRUPO = "sábado 2 de enero de 2027 a las 23:59 hrs";
 const SITIO = "https://humanamente-lider.org";
 
 const DOCS = {
-  menor: ["PERMISO DE USO DE IMAGEN E INFORMACIÓN.docx", "Carta a Firmar.docx"],
-  adulta: ["Carta a Firmar.docx"],
+  menor: ["permiso-imagen.docx", "carta-a-firmar.docx"],
+  adulta: ["carta-a-firmar.docx"],
 };
 
 async function enviar(clave: string, correo: object) {
