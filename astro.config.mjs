@@ -11,7 +11,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // /Nosotros es dinámica (prerender = false), así que se agrega a mano
-      customPages: ['https://humanamente-lider.org/Nosotros'],
+      customPages: [],
     }),
   ],
 });

@@ -1,0 +1,92 @@
+---
+import { env } from 'cloudflare:workers';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Layout from '../layouts/Layout.astro';
+import SobreCarta from '../components/SobreCarta.astro';
+import { admitidas } from '../data/admitidas-data';
+import { enviarRespuesta } from '../lib/correos';
+
+export const prerender = false;
+
+let persona;
+let error = "";
+let respuesta = "";
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const codigo = String(form.get("codigo") ?? "").trim().toUpperCase();
+  persona = admitidas.find((a) => a.codigo === codigo);
+  if (!persona) error = "Código no encontrado. Cópialo tal como viene en tu correo.";
+  const r = String(form.get("respuesta") ?? "");
+  if (persona && (r === "acepto" || r === "rechazo")) {
+    try {
+      await enviarRespuesta(persona, r);
+      respuesta = r;
+    } catch (e) {
+      console.error(e);
+      error = `No pudimos enviar tu respuesta. Escríbenos a ${env.EQUIPO_EMAIL}`;
+    }
+  }
+  Astro.response.headers.set("Cache-Control", "no-store");
+}
+---
+
+<Layout>
+    <Header />
+    {respuesta ? (
+      <section class="acceso">
+        <div class="aviso">
+          <h2>{respuesta === "acepto" ? "¡Bienvenida a Humanamente LÍDER! 💐" : "Gracias por contarnos 💛"}</h2>
+          {respuesta === "acepto" ? (
+            <p class="nota">En breve te llegará un correo con el link del grupo y los documentos que debes firmar. Revisa también tu spam. Si pasa 1 día y no te llega, escríbenos a <a href={`mailto:${env.EQUIPO_EMAIL}`}>{env.EQUIPO_EMAIL}</a>.</p>
+          ) : (
+            <p class="nota">Ya le avisamos al equipo. ¡Te deseamos mucho éxito!</p>
+          )}
+        </div>
+      </section>
+    ) : persona ? (
+      <SobreCarta nombre={persona.nombre} imagen={persona.imagen}>
+        <form method="POST" class="propuesta">
+          <input type="hidden" name="codigo" value={persona.codigo} />
+          <strong>{persona.nombre}, ¿quieres ser parte del equipo? 💐</strong>
+          {error && <p role="alert">{error}</p>}
+          <button name="respuesta" value="acepto">¡Sí, acepto! 💛</button>
+          <button name="respuesta" value="rechazo" class="no">Esta vez no puedo</button>
+        </form>
+      </SobreCarta>
+    ) : (
+      <section class="acceso">
+        <form method="POST">
+          <label for="codigo">Escribe el código de tu correo</label>
+          <input id="codigo" name="codigo" placeholder="LIDER-XXXX-XXXX" autocomplete="off" required />
+          {error && <p role="alert">{error}</p>}
+          <button type="submit">Ver mi resultado</button>
+        </form>
+      </section>
+    )}
+    <Footer />
+</Layout>
+
+<script>
+  document.querySelector(".propuesta")?.addEventListener("submit", (e) => {
+    const boton = (e as SubmitEvent).submitter as HTMLButtonElement;
+    if (!confirm(`¿Confirmas tu respuesta: "${boton.textContent}"?`)) e.preventDefault();
+  });
+</script>
+
+<style>
+  .acceso { display: grid; place-items: center; min-height: 80vh; padding: 1rem; background: linear-gradient(#8ec9f5, #ffe9f1); }
+  .aviso { padding: 2rem; border-radius: 12px; background: #fffdfa; color: #2b2b3a; text-align: center; }
+  .propuesta { margin: 1rem auto; }
+  .propuesta .no { background: #e6e6ef; }
+  form { display: grid; gap: 1rem; width: min(100%, 24rem); padding: 2rem; border-radius: 12px; background: #fffdfa; color: #2b2b3a; text-align: center; }
+  input, button { font: inherit; padding: .75rem; border-radius: 8px; }
+  input { border: 2px solid #d9ad48; text-align: center; text-transform: uppercase; }
+  button { border: 0; cursor: pointer; background: #e8c45f; color: #3d2a05; font-weight: 700; }
+  p { margin: 0; color: #a3264d; }
+  .nota { color: #2b2b3a; }
+  form, .aviso, input, button { box-sizing: border-box; max-width: 100%; }
+  .aviso { max-width: 32rem; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { form, .aviso { padding: 1.25rem; } }
+</style>
