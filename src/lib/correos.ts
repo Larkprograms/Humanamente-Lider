@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import type { Admitida } from "../interfaces/admitida";
 
 const FECHA_CARTA = "sábado 2 de enero de 2027 a las 23:59 hrs";
-const FECHA_GRUPO = "sábado 2 de enero de 2027 a las 23:59 hrs";
+const FECHA_GRUPO = "Miercoles 30 de diciembre de 2026 a las 23:59 hrs";
 const SITIO = "https://humanamente-lider.org";
 
 const DOCS = {
