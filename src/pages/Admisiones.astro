@@ -24,7 +24,7 @@ if (Astro.request.method === "POST") {
       await enviarRespuesta(persona, r);
       respuesta = r;
     } catch (e) {
-      console.error(e);
+      console.error("FALLO: " + (e instanceof Error ? e.message : String(e)));
       error = `No pudimos enviar tu respuesta. Escríbenos a ${env.EQUIPO_EMAIL}`;
     }
   }

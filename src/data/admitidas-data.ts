@@ -2,7 +2,7 @@ import type { Admitida } from "../interfaces/admitida";
 
 // Importar solo desde el servidor (frontmatter o endpoints), nunca en <script>.
 export const admitidas: Admitida[] = [
-  { codigo: "PRUEBA", nombre: "Normita", correo: "norma.gomez0990@alumnos.udg.mx", tipo: "adulta", imagen: "/cartas/Prueba.webp" },
+  { codigo: "PRUEBAA", nombre: "Normita", correo: "norma.gomez0990@alumnos.udg.mx", tipo: "adulta", imagen: "/cartas/Prueba.webp" },
   { codigo: "LIDER-6KCZ-8JDH", nombre: "Melannie", correo: "melannier126@gmail.com", tipo: "adulta", imagen: "/cartas/LIDER-6KCZ-8JDH.webp" },
   { codigo: "LIDER-MM6Z-DMU9", nombre: "Alcrissa", correo: "alcrissa.aguilar@gmail.com", tipo: "menor",correoTutor:"alcrissa.aguilar@gmail.com", imagen: "/cartas/LIDER-MM6Z-DMU9.webp" },
   { codigo: "LIDER-9DNC-D2DW", nombre: "Dania", correo: "dania.lino.1sz@gmail.com", tipo: "adulta", imagen: "/cartas/LIDER-9DNC-D2DW.webp" },
